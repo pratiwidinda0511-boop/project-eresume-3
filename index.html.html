@@ -1,0 +1,1809 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedisResume — E-Resume RMIK Esa Unggul</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{--sw:260px}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Segoe UI',sans-serif;background:#f0f2f5;margin:0}
+#loginWrap{min-height:100vh;background:linear-gradient(135deg,#0307ff,#084298);display:flex;align-items:center;justify-content:center}
+.lcard{background:#fff;border-radius:16px;padding:40px;width:420px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.llogo{font-size:1.9rem;font-weight:700;color:#8cb0e6;text-align:center;margin-bottom:4px}
+.lsub{text-align:center;color:#6c757d;font-size:.84rem;margin-bottom:26px}
+#app{display:none}
+#sb{width:var(--sw);height:100vh;background:#1a1a2e;position:fixed;left:0;top:0;bottom:0;z-index:1000;overflow-y:auto;overflow-x:hidden;transition:transform .28s cubic-bezier(.4,0,.2,1);-webkit-overflow-scrolling:touch}
+#sb.sb-hidden{transform:translateX(-100%)}
+#sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;backdrop-filter:blur(1px)}
+#sb-overlay.show{display:block}
+#sb-toggle{display:none;position:fixed;top:50%;left:0;transform:translateY(-50%);z-index:998;background:#1a1a2e;color:#fff;border:none;border-radius:0 8px 8px 0;padding:12px 6px;cursor:pointer;box-shadow:2px 0 8px rgba(0,0,0,.25)}
+.sb-brand{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.sb-brand span{color:#072450}
+.nlbl{color:rgba(255,255,255,.3);font-size:.64rem;text-transform:uppercase;letter-spacing:1px;padding:13px 20px 3px;display:block}
+.sl{display:flex;align-items:center;gap:9px;padding:9px 20px;color:rgba(255,255,255,.7);cursor:pointer;border-left:3px solid transparent;font-size:.85rem;transition:.15s;text-decoration:none;user-select:none}
+.sl:hover,.sl.active{background:rgba(13,110,253,.18);color:#fff;border-left-color:#de6deb}
+.sl i{width:18px;text-align:center;font-size:.93rem;flex-shrink:0}
+.subnav{padding-left:6px;display:none}
+.subnav.open{display:block}
+.subnav .sl{font-size:.81rem;padding:6px 20px 6px 28px}
+#ct{margin-left:var(--sw);min-height:100vh;transition:margin-left .28s cubic-bezier(.4,0,.2,1)}
+#ct.sb-collapsed{margin-left:0}
+.topbar{background:#fff;padding:10px 22px;border-bottom:1px solid #e9ecef;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:900;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.topbar .clock-display{display:flex;flex-direction:column;align-items:flex-end;min-width:180px;border-left:1px solid #e9ecef;padding-left:12px;margin-right:6px}
+.topbar .clock-date{font-size:.72rem;color:#6c757d;text-transform:capitalize}
+.topbar .clock-time{font-size:.95rem;font-weight:700;color:#0d6efd;letter-spacing:.02em}
+.pg{padding:22px;display:none}
+.pg.show{display:block}
+.cc{background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.07);margin-bottom:18px}
+.cc-h{padding:13px 18px;border-bottom:1px solid #f0f2f5;font-weight:600;font-size:.92rem;display:flex;align-items:center;justify-content:space-between}
+.cc-b{padding:18px}
+.sc{background:#fff;border-radius:10px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.07);border-left:4px solid}
+.sc-n{font-size:1.85rem;font-weight:700;line-height:1.1}
+.sc-l{color:#6c757d;font-size:.78rem;margin-top:3px}
+.fs{background:#fff;border-radius:10px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.fs-t{font-weight:600;color:#0d6efd;margin-bottom:12px;font-size:.89rem;border-bottom:1px solid #e9ecef;padding-bottom:7px}
+.icdd{position:absolute;z-index:1050;background:#fff;border:1px solid #dee2e6;border-radius:8px;max-height:250px;overflow-y:auto;width:100%;box-shadow:0 4px 12px rgba(0,0,0,.13);left:0;top:calc(100% + 2px)}
+.icdi{padding:10px 12px;cursor:pointer;font-size:.85rem;border-bottom:1px solid #f5f5f5;transition:background-color .15s}
+.icdi:hover{background:#e8f0fe}
+.icdi strong{color:#0d6efd;font-weight:700;min-width:60px;display:inline-block;font-family:'Courier New',monospace}
+.dr,.pr{background:#f8f9fa;border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;gap:7px;align-items:flex-start;flex-wrap:wrap}
+.sigc{border:2px dashed #ced4da;border-radius:8px;background:#fafafa;cursor:crosshair;touch-action:none;display:block}
+.tw{position:fixed;top:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:6px;max-width:320px}
+.b-draft{background:#6c757d!important}.b-review{background:#ffc107!important;color:#000!important}
+.b-coding{background:#0dcaf0!important;color:#000!important}.b-qc{background:#6f42c1!important}
+.b-final{background:#198754!important}.b-signed{background:#0d6efd!important}
+.sw-s{background:#d1e7dd;border:2px solid #198754;border-radius:8px;padding:14px;min-height:155px}
+.sw-w{background:#f8d7da;border:2px solid #dc3545;border-radius:8px;padding:14px;min-height:155px}
+.sw-o{background:#cfe2ff;border:2px solid #0d6efd;border-radius:8px;padding:14px;min-height:155px}
+.sw-t{background:#fff3cd;border:2px solid #ffc107;border-radius:8px;padding:14px;min-height:155px}
+.si{display:flex;align-items:center;gap:5px;padding:2px 0;font-size:.83rem}
+.si button{border:none;background:none;color:#dc3545;cursor:pointer;padding:0;line-height:1;font-size:.88rem}
+@media print{#sb,#topbar,.no-print{display:none!important}#ct{margin-left:0!important}}
+.table-sm td,.table-sm th{vertical-align:middle;font-size:.83rem}
+</style>
+</head>
+<body>
+<div id="loginWrap">
+ <div class="lcard">
+  <div class="llogo"><i class="bi bi-heart-pulse-fill text-danger me-1"></i>MedisResume</div>
+  <p class="lsub">Sistem E-Resume RMIK — Universitas Esa Unggul</p>
+  <div id="lAlert" class="alert d-none mb-3"></div>
+  <div class="mb-3">
+   <label class="form-label small fw-semibold">Username</label>
+   <div class="input-group">
+    <span class="input-group-text"><i class="bi bi-person"></i></span>
+    <input type="text" id="lUser" class="form-control" placeholder="Masukkan username" autocomplete="username">
+   </div>
+  </div>
+  <div class="mb-3">
+   <label class="form-label small fw-semibold">Password</label>
+   <div class="input-group">
+    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+    <input type="password" id="lPass" class="form-control" placeholder="Masukkan password" autocomplete="current-password">
+    <button class="btn btn-outline-secondary" type="button" id="eyeBtn"><i class="bi bi-eye"></i></button>
+   </div>
+  </div>
+  <button class="btn btn-primary w-100 py-2 fw-semibold" id="btnLogin"><i class="bi bi-box-arrow-in-right me-2"></i>Masuk ke Sistem</button>
+  <hr class="my-3">
+  <div class="text-center text-muted" style="font-size:.74rem">
+   <strong>Demo:</strong> admin/admin123 &nbsp;|&nbsp; dokter/dokter123 &nbsp;|&nbsp; coder/coder123<br>
+   perawat/perawat123 &nbsp;
+  </div>
+ </div>
+</div>
+<div id="app">
+<div id="sb-overlay" onclick="closeSidebar()"></div>
+<button id="sb-toggle" onclick="openSidebar()" title="Buka Sidebar"><i class="bi bi-chevron-right" style="font-size:.9rem"></i></button>
+<div id="sb">
+ <div class="sb-brand"><i class="bi bi-heart-pulse-fill text-danger"></i>Medis<span>Resume</span></div>
+ <span class="nlbl">Menu Utama</span>
+ <a class="sl active" data-pg="dashboard"><i class="bi bi-speedometer2"></i>Dashboard</a>
+ <span class="nlbl role-admin">Konfigurasi</span>
+ <a class="sl role-admin" onclick="toggleSub('snM')"><i class="bi bi-database"></i>Menu Utama<i class="bi bi-chevron-down ms-auto small"></i></a>
+ <div id="snM" class="subnav">
+  <a class="sl" data-pg="mDokter"><i class="bi bi-person-badge"></i>Dokter</a>
+  <a class="sl" data-pg="mPerawat"><i class="bi bi-person-hearts"></i>Perawat</a>
+  <a class="sl" data-pg="mRuang"><i class="bi bi-hospital"></i>Ruang Rawat</a>
+  <a class="sl" data-pg="mIcd10"><i class="bi bi-book"></i>ICD-10</a>
+  <a class="sl" data-pg="mIcd9"><i class="bi bi-book-half"></i>ICD-9-CM</a>
+  <a class="sl" data-pg="mObat"><i class="bi bi-capsule"></i>Obat-obatan</a>
+ </div>
+ <span class="nlbl">Pasien</span>
+ <a class="sl role-admin" data-pg="regPasien"><i class="bi bi-person-plus"></i>Registrasi Pasien</a>
+ <a class="sl" data-pg="daftarPasien"><i class="bi bi-people"></i>Daftar Pasien</a>
+ <span class="nlbl">E-Resume</span>
+ <a class="sl role-writer" data-pg="buatResume"><i class="bi bi-file-earmark-plus"></i>Buat Resume Baru</a>
+ <a class="sl" data-pg="daftarResume"><i class="bi bi-file-earmark-text"></i>Daftar Resume</a>
+ <span class="nlbl role-coder">Coding ICD</span>
+ <a class="sl role-coder" data-pg="codingIcd10"><i class="bi bi-tag"></i>Coding ICD-10</a>
+ <a class="sl role-coder" data-pg="codingIcd9"><i class="bi bi-tag-fill"></i>Coding ICD-9-CM</a>
+ <a class="sl role-coder" data-pg="qcCoding"><i class="bi bi-shield-check"></i>Quality Control</a>
+ <span class="nlbl">Analitik</span>
+ <a class="sl" data-pg="laporan"><i class="bi bi-bar-chart-line"></i>Laporan & Rekap</a>
+ <a class="sl" data-pg="pemetaan"><i class="bi bi-map"></i>Pemetaan Kasus</a>
+ <a class="sl" data-pg="abkkes"><i class="bi bi-calculator"></i>ABK-Kes</a>
+ <a class="sl role-admin" data-pg="akreditasi"><i class="bi bi-award"></i>Akreditasi SNARS</a>
+ <span class="nlbl">Sistem</span>
+ <a class="sl" data-pg="notifikasi"><i class="bi bi-bell"></i>Notifikasi<span id="nbadge" class="badge bg-danger ms-auto" style="display:none">0</span></a>
+ <a class="sl role-admin" data-pg="auditTrail"><i class="bi bi-clock-history"></i>Audit Trail</a>
+ <a class="sl" id="btnLogout"><i class="bi bi-box-arrow-right" style="color:#ff6b6b"></i><span style="color:#ff6b6b">Keluar</span></a>
+</div>
+<div id="ct">
+ <div class="topbar" id="topbar">
+  <div class="d-flex align-items-center gap-2">
+   <button class="btn btn-sm btn-outline-secondary d-none" id="sbToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar" style="border:none;padding:4px 8px"><i class="bi bi-list fs-5"></i></button>
+   <span id="pgTitle" class="fw-semibold text-secondary small">Dashboard</span>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+   <div class="clock-display" aria-live="polite">
+    <div id="clockDate" class="clock-date">—</div>
+    <div id="clockTime" class="clock-time">—</div>
+   </div>
+   <span id="uBadge" class="badge bg-primary py-1 px-2"></span>
+   <span id="uName" class="fw-semibold" style="font-size:.87rem"></span>
+  </div>
+ </div>
+ <!-- DASHBOARD -->
+ <div class="pg show" id="pg-dashboard">
+  <h5 class="fw-bold mb-3"><i class="bi bi-speedometer2 me-2 text-primary"></i>Dashboard</h5>
+  <div class="row g-3 mb-4" id="statRow"></div>
+  <div class="row g-3 mb-3">
+   <div class="col-lg-8"><div class="cc"><div class="cc-h">📈 Kunjungan per Bulan</div><div class="cc-b" style="position:relative;height:220px"><canvas id="cVisit"></canvas></div></div></div>
+   <div class="col-lg-4"><div class="cc"><div class="cc-h">👥 Jenis Kelamin</div><div class="cc-b" style="position:relative;height:220px"><canvas id="cGender"></canvas></div></div></div>
+  </div>
+  <div class="row g-3">
+   <div class="col-lg-7"><div class="cc"><div class="cc-h">🏷️ Top 10 Diagnosis</div><div class="cc-b" style="position:relative;height:260px"><canvas id="cTop10"></canvas></div></div></div>
+   <div class="col-lg-5"><div class="cc"><div class="cc-h">🕐 Aktivitas Terakhir</div><div class="cc-b" id="recentAct"></div></div></div>
+  </div>
+ </div>
+
+ <!-- MASTER DOKTER -->
+ <div class="pg" id="pg-mDokter">
+  <h5 class="fw-bold mb-3">👨‍⚕️ Master Data — Dokter</h5>
+  <div class="cc"><div class="cc-h">Daftar Dokter<button class="btn btn-sm btn-primary" onclick="showMModal('dokter')"><i class="bi bi-plus-lg me-1"></i>Tambah</button></div>
+   <div class="cc-b"><input class="form-control form-control-sm mb-3" style="max-width:280px" placeholder="Cari nama/spesialisasi…" oninput="fTbl('tDokter',this.value)">
+    <div class="table-responsive"><table class="table table-sm table-hover" id="tDokter">
+     <thead class="table-dark"><tr><th>#</th><th>Nama Dokter</th><th>Spesialisasi</th><th>No. SIP</th><th>Telepon</th><th>Status</th><th></th></tr></thead>
+     <tbody id="tbDokter"></tbody></table></div></div></div>
+ </div>
+
+ <!-- MASTER PERAWAT -->
+ <div class="pg" id="pg-mPerawat">
+  <h5 class="fw-bold mb-3">👩‍⚕️ Master Data — Perawat</h5>
+  <div class="cc"><div class="cc-h">Daftar Perawat<button class="btn btn-sm btn-primary" onclick="showMModal('perawat')"><i class="bi bi-plus-lg me-1"></i>Tambah</button></div>
+   <div class="cc-b"><div class="table-responsive"><table class="table table-sm table-hover">
+    <thead class="table-dark"><tr><th>#</th><th>Nama</th><th>Unit</th><th>Telepon</th><th></th></tr></thead>
+    <tbody id="tbPerawat"></tbody></table></div></div></div>
+ </div>
+
+ <!-- MASTER RUANG -->
+ <div class="pg" id="pg-mRuang">
+  <h5 class="fw-bold mb-3">🏥 Master Data — Ruang Rawat</h5>
+  <div class="cc"><div class="cc-h">Daftar Ruang<button class="btn btn-sm btn-primary" onclick="showMModal('ruang')"><i class="bi bi-plus-lg me-1"></i>Tambah</button></div>
+   <div class="cc-b"><div class="table-responsive"><table class="table table-sm table-hover">
+    <thead class="table-dark"><tr><th>#</th><th>Nama Ruang</th><th>Kapasitas</th><th></th></tr></thead>
+    <tbody id="tbRuang"></tbody></table></div></div></div>
+ </div>
+
+ <!-- MASTER ICD-10 -->
+ <div class="pg" id="pg-mIcd10">
+  <h5 class="fw-bold mb-3">📖 Master Data — ICD-10</h5>
+  <div class="cc"><div class="cc-h">Kode ICD-10<button class="btn btn-sm btn-primary" onclick="showMModal('icd10')"><i class="bi bi-plus-lg me-1"></i>Tambah</button></div>
+   <div class="cc-b"><input class="form-control form-control-sm mb-3" style="max-width:280px" placeholder="Cari kode/deskripsi…" oninput="fTbl('tIcd10',this.value)">
+    <div class="table-responsive"><table class="table table-sm table-hover" id="tIcd10">
+     <thead class="table-dark"><tr><th>Kode</th><th>Deskripsi</th><th>Chapter</th><th>Status</th><th></th></tr></thead>
+     <tbody id="tbIcd10"></tbody></table></div></div></div>
+ </div>
+
+ <!-- MASTER ICD-9-CM -->
+ <div class="pg" id="pg-mIcd9">
+  <h5 class="fw-bold mb-3">📗 Master Data — ICD-9-CM</h5>
+  <div class="cc"><div class="cc-h">Kode ICD-9-CM<button class="btn btn-sm btn-primary" onclick="showMModal('icd9')"><i class="bi bi-plus-lg me-1"></i>Tambah</button></div>
+   <div class="cc-b"><input class="form-control form-control-sm mb-3" style="max-width:280px" placeholder="Cari kode/deskripsi…" oninput="fTbl('tIcd9',this.value)">
+    <div class="table-responsive"><table class="table table-sm table-hover" id="tIcd9">
+     <thead class="table-dark"><tr><th>Kode</th><th>Deskripsi</th><th>Kategori</th><th>Status</th><th></th></tr></thead>
+     <tbody id="tbIcd9"></tbody></table></div></div></div>
+ </div>
+
+ <!-- MASTER OBAT -->
+ <div class="pg" id="pg-mObat">
+  <h5 class="fw-bold mb-3">💊 Master Data — Obat</h5>
+  <div class="cc"><div class="cc-h">Daftar Obat<button class="btn btn-sm btn-primary" onclick="showMModal('obat')"><i class="bi bi-plus-lg me-1"></i>Tambah</button></div>
+   <div class="cc-b"><div class="table-responsive"><table class="table table-sm table-hover">
+    <thead class="table-dark"><tr><th>#</th><th>Nama Obat</th><th>Satuan</th><th>Golongan</th><th></th></tr></thead>
+    <tbody id="tbObat"></tbody></table></div></div></div>
+ </div>
+ <!-- REGISTRASI PASIEN -->
+ <div class="pg" id="pg-regPasien">
+  <h5 class="fw-bold mb-3">🏥 Registrasi Pasien Baru</h5>
+  <div class="row g-3">
+   <div class="col-md-6">
+    <div class="fs"><div class="fs-t"><i class="bi bi-person-circle me-1"></i>Identitas Pasien</div>
+     <div class="mb-2"><label class="form-label small fw-semibold">No. RM <span class="text-danger">*</span></label><input class="form-control form-control-sm" id="rRM" readonly inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/\D/g,'')"></div>
+     <div class="mb-2"><label class="form-label small fw-semibold">NIK</label><input class="form-control form-control-sm" id="rNik" maxlength="16"></div>
+     <div class="mb-2"><label class="form-label small fw-semibold">Nama Lengkap <span class="text-danger">*</span></label><input class="form-control form-control-sm" id="rNama"></div>
+     <div class="row g-2">
+      <div class="col-7"><label class="form-label small fw-semibold">Tanggal Lahir <span class="text-danger">*</span></label><input type="date" class="form-control form-control-sm" id="rTglLahir" oninput="hUmurR()"></div>
+      <div class="col-5"><label class="form-label small fw-semibold">Umur</label><input class="form-control form-control-sm" id="rUmur" readonly></div>
+     </div>
+     <div class="mb-2 mt-2"><label class="form-label small fw-semibold">Jenis Kelamin <span class="text-danger">*</span></label>
+      <select class="form-select form-select-sm" id="rJk"><option value="">-- Pilih --</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+      <div class="mb-2"><label class="form-label small fw-semibold">Agama <span class="text-danger">*</span></label>
+      <select class="form-select form-select-sm" id="Agama" onchange="toggleSEP()"><option value="">-- Pilih --</option><option>Islam</option><option>Kristen</option><option>Katholik</option><option>Hindu</option><option>Budha</option><option>Koghucu</option></option><option>Budha</option></select></div>
+     <div class="mb-2"><label class="form-label small">Alamat</label><textarea class="form-control form-control-sm" id="rAlamat" rows="2"></textarea></div>
+     <div class="mb-0"><label class="form-label small">No. Telepon</label><input class="form-control form-control-sm" id="rTelp"></div>
+    </div>
+   </div>
+   <div class="col-md-6">
+    <div class="fs"><div class="fs-t"><i class="bi bi-hospital me-1"></i>Data Kunjungan</div>
+     <div class="mb-2"><label class="form-label small fw-semibold">Penjamin <span class="text-danger">*</span></label>
+      <select class="form-select form-select-sm" id="rPenjamin" onchange="toggleSEP()"><option value="">-- Pilih --</option><option>Umum/Pribadi</option><option>BPJS Kesehatan</option><option>Asuransi Swasta</option></select></div>
+     <div id="sepRow" style="display:none" class="mb-2"><label class="form-label small">No. SEP</label><input class="form-control form-control-sm" id="rSep"></div>
+     <div class="mb-2"><label class="form-label small fw-semibold">Ruang Rawat <span class="text-danger">*</span></label><select class="form-select form-select-sm" id="rRuang"><option value="">-- Pilih --</option></select></div>
+     <div class="mb-2"><label class="form-label small">Kelas Perawatan</label>
+      <select class="form-select form-select-sm" id="rKelas"><option>Kelas I</option><option>Kelas II</option><option selected>Kelas III</option><option>VIP</option><option>VVIP</option></select></div>
+     <div class="mb-2"><label class="form-label small fw-semibold">DPJP <span class="text-danger">*</span></label><select class="form-select form-select-sm" id="rDpjp"><option value="">-- Pilih --</option></select></div>
+     <div class="row g-2">
+      <div class="col-6"><label class="form-label small fw-semibold">Tgl Masuk <span class="text-danger">*</span></label><input type="date" class="form-control form-control-sm" id="rTglMasuk"></div>
+      <div class="col-6"><label class="form-label small">Tgl Keluar</label><input type="date" class="form-control form-control-sm" id="rTglKeluar"></div>
+     </div>
+     <div class="mb-2 mt-2"><label class="form-label small">Status Kunjungan</label>
+      <select class="form-select form-select-sm" id="rStatus"><option>Rawat Inap</option><option>Rawat Jalan</option></select></div>
+    </div>
+    <button class="btn btn-success w-100 fw-semibold" onclick="savePasien()"><i class="bi bi-check-circle me-1"></i>Simpan Pasien</button>
+   </div>
+  </div>
+ </div>
+
+ <!-- DAFTAR PASIEN -->
+ <div class="pg" id="pg-daftarPasien">
+  <h5 class="fw-bold mb-3">👥 Daftar Pasien</h5>
+  <div class="cc"><div class="cc-h">Data Pasien
+   <div class="d-flex gap-2 flex-wrap">
+    <input class="form-control form-control-sm" style="width:220px" id="sPasien" placeholder="Cari RM/Nama…" oninput="renderPasien()">
+    <button class="btn btn-sm btn-outline-primary no-print" onclick="exportPasienCsv()"><i class="bi bi-filetype-csv me-1"></i>CSV</button>
+    <button class="btn btn-sm btn-outline-success no-print" onclick="exportPasienExcel()"><i class="bi bi-file-earmark-excel me-1"></i>Excel</button>
+    <button class="btn btn-sm btn-success no-print" onclick="gotoPage('regPasien')"><i class="bi bi-plus-lg"></i></button>
+   </div>
+  </div>
+  <div class="cc-b"><div class="table-responsive"><table class="table table-sm table-hover">
+   <thead class="table-dark"><tr><th>No. RM</th><th>Nama</th><th>JK</th><th>Tgl Lahir</th><th>Umur</th><th>Penjamin</th><th>Ruang</th><th>DPJP</th><th>Status</th><th></th></tr></thead>
+   <tbody id="tbPasien"></tbody></table></div></div>
+  </div>
+ </div>
+ <!-- BUAT RESUME -->
+ <div class="pg" id="pg-buatResume">
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+   <h5 class="fw-bold mb-0">📝 Form E-Resume Medis</h5>
+   <div class="d-flex align-items-center gap-2">
+    <small class="text-muted fw-semibold">Kelengkapan:</small>
+    <div class="progress" style="width:130px;height:16px;border-radius:8px">
+     <div class="progress-bar bg-success fw-bold" id="progBar" style="width:0%;font-size:.7rem;line-height:16px">0%</div>
+    </div>
+   </div>
+  </div>
+  <div id="rAlert"></div>
+  <div class="fs"><div class="fs-t"><i class="bi bi-person-vcard me-1"></i>A. Identitas Pasien</div>
+   <div class="mb-2"><label class="form-label small fw-semibold">Pilih Pasien <span class="text-danger">*</span></label>
+    <select class="form-select form-select-sm" id="rePasien" onchange="autoFill(this.value)"><option value="">-- Pilih Pasien --</option></select></div>
+   <div class="row g-2">
+    <div class="col-md-3"><label class="form-label small">No. RM</label><input class="form-control form-control-sm" id="reRM" readonly></div>
+    <div class="col-md-5"><label class="form-label small">Nama</label><input class="form-control form-control-sm" id="reNama" readonly></div>
+    <div class="col-md-2"><label class="form-label small">Umur</label><input class="form-control form-control-sm" id="reUmur" readonly></div>
+    <div class="col-md-2"><label class="form-label small">Jenis Kelamin</label><input class="form-control form-control-sm" id="reJk" readonly></div>
+   </div>
+   <div class="row g-2 mt-1">
+    <div class="col-md-4"><label class="form-label small">Penjamin</label><input class="form-control form-control-sm" id="rePenjamin" readonly></div>
+    <div class="col-md-4"><label class="form-label small">No. SEP</label><input class="form-control form-control-sm" id="reSep" readonly></div>
+   </div>
+  </div>
+  <div class="fs"><div class="fs-t"><i class="bi bi-calendar-range me-1"></i>B. Periode Perawatan</div>
+   <div class="row g-2">
+    <div class="col-md-3"><label class="form-label small">Tgl Masuk <span class="text-danger">*</span></label><input type="date" class="form-control form-control-sm" id="reTglMasuk" oninput="calcLama()"></div>
+    <div class="col-md-3"><label class="form-label small">Tgl Keluar <span class="text-danger">*</span></label><input type="date" class="form-control form-control-sm" id="reTglKeluar" oninput="calcLama()"></div>
+    <div class="col-md-2"><label class="form-label small">Lama (Hari)</label><input class="form-control form-control-sm" id="reLama" readonly></div>
+    <div class="col-md-4"><label class="form-label small">Ruang Rawat</label><input class="form-control form-control-sm" id="reRuang" readonly></div>
+   </div>
+  </div>
+  <div class="fs"><div class="fs-t"><i class="bi bi-people me-1"></i>C. Tim Medis</div>
+   <div class="row g-2">
+    <div class="col-md-6"><label class="form-label small fw-semibold">DPJP Utama <span class="text-danger">*</span></label><select class="form-select form-select-sm" id="reDpjp" onchange="calcProg()"><option value="">-- Pilih DPJP --</option></select></div>
+    <div class="col-md-6"><label class="form-label small">Rawat Bersama / Konsulen</label><input class="form-control form-control-sm" id="reKonsulen"></div>
+   </div>
+  </div>
+  <div class="fs"><div class="fs-t"><i class="bi bi-clipboard2-pulse me-1"></i>D. Ringkasan Klinis</div>
+   <div class="mb-2"><label class="form-label small fw-semibold">Anamnesis & Riwayat Penyakit <span class="text-danger">*</span></label>
+    <textarea class="form-control form-control-sm" id="reAnamnesis" rows="3" oninput="calcProg()" placeholder="Keluhan utama, riwayat penyakit sekarang & dahulu…"></textarea></div>
+   <div class="row g-2 mb-2">
+    <div class="col-md-3"><label class="form-label small">TD (mmHg)</label><input class="form-control form-control-sm" id="reTd" placeholder="120/80"></div>
+    <div class="col-md-3"><label class="form-label small">Nadi (x/mnt)</label><input class="form-control form-control-sm" id="reNadi" placeholder="80"></div>
+    <div class="col-md-3"><label class="form-label small">Suhu (°C)</label><input class="form-control form-control-sm" id="reSuhu" placeholder="36.5"></div>
+    <div class="col-md-3"><label class="form-label small">RR (x/mnt)</label><input class="form-control form-control-sm" id="reRr" placeholder="20"></div>
+   </div>
+   <div class="mb-2"><label class="form-label small">Hasil Laboratorium</label><textarea class="form-control form-control-sm" id="reLab" rows="2" placeholder="Hasil pemeriksaan laboratorium…"></textarea></div>
+   <div class="mb-0"><label class="form-label small">Penunjang Lain (Radiologi, dll)</label><textarea class="form-control form-control-sm" id="rePenunjang" rows="2" placeholder="Foto thorax, USG, CT Scan…"></textarea></div>
+  </div>
+  <div class="fs"><div class="fs-t"><i class="bi bi-bookmark-check me-1"></i>E. Diagnosis & Kode ICD-10</div>
+   <div class="mb-3"><label class="form-label small">Diagnosis Masuk</label><input class="form-control form-control-sm" id="reDiagMasuk" placeholder="Diagnosis saat masuk RS…"></div>
+   <label class="form-label small fw-semibold">Diagnosis Utama <span class="text-danger">*</span></label>
+   <div class="row g-2 mb-3">
+    <div class="col-md-6"><input class="form-control form-control-sm" id="reDiagUtama" placeholder="Nama diagnosis utama…" oninput="calcProg()"></div>
+    <div class="col-md-6 position-relative">
+     <label class="form-label small">Kode ICD-10</label>
+     <input class="form-control form-control-sm" id="reIcd10" placeholder="Contoh: A01.0 / cari kode ICD-10" autocomplete="off" oninput="sIcd(this,'dd10',CACHE_ICD10)">
+     <div class="icdd" id="dd10" style="display:none"></div>
+     <small class="text-muted">Kode akan disimpan dan dipakai untuk coding ICD-10.</small>
+    </div>
+   </div>
+   <label class="form-label small fw-semibold">Diagnosis Sekunder / Komorbid</label>
+   <div id="dSekWrap"></div>
+   <button type="button" class="btn btn-sm btn-outline-primary mt-1" onclick="addDiagSek()"><i class="bi bi-plus-lg me-1"></i>Tambah Diagnosis Sekunder</button>
+  </div>
+  <div class="fs"><div class="fs-t"><i class="bi bi-scissors me-1"></i>F. Prosedur / Tindakan</div>
+   <div id="procWrap"></div>
+   <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addProc()"><i class="bi bi-plus-lg me-1"></i>Tambah Prosedur</button>
+  </div>
+  <div class="fs"><div class="fs-t"><i class="bi bi-house-heart me-1"></i>G. Tatalaksana & Instruksi Pulang</div>
+   <div class="mb-2"><label class="form-label small fw-semibold">Terapi Pulang <span class="text-danger">*</span></label>
+    <textarea class="form-control form-control-sm" id="reTerapi" rows="3" oninput="calcProg()" placeholder="Nama obat, dosis, frekuensi…"></textarea></div>
+   <div class="mb-2"><label class="form-label small fw-semibold">Instruksi / Edukasi Pasien <span class="text-danger">*</span></label>
+    <textarea class="form-control form-control-sm" id="reInstruksi" rows="2" oninput="calcProg()" placeholder="Diet, aktivitas, jadwal kontrol…"></textarea></div>
+   <div class="mb-2"><label class="form-label small">Rencana Kontrol / Follow-Up</label><input class="form-control form-control-sm" id="reKontrol" placeholder="Poli dan tanggal kontrol…"></div>
+   <div class="row g-2">
+    <div class="col-md-5"><label class="form-label small fw-semibold">Kondisi Pulang <span class="text-danger">*</span></label>
+     <select class="form-select form-select-sm" id="reKondisi" onchange="toggleRujukan();calcProg()">
+      <option value="">-- Pilih --</option><option>Diijinkan Pulang</option><option>Dirujuk</option><option>Atas Permintaan Sendiri (APS)</option><option>Meninggal</option>
+     </select></div>
+    <div class="col-md-5" id="rujRow" style="display:none"><label class="form-label small">Dirujuk ke</label><input class="form-control form-control-sm" id="reRujukan"></div>
+   </div>
+  </div>
+  <div class="fs"><div class="fs-t"><i class="bi bi-pen me-1"></i>H. Tanda Tangan Digital DPJP</div>
+
+   <div class="row g-3">
+    <div class="col-md-6">
+     <canvas id="sigCanvas" class="sigc w-100" height="140"></canvas>
+     <div class="d-flex gap-2 mt-2">
+      <button type="button" class="btn btn-sm btn-outline-danger no-print" onclick="clearSig()"><i class="bi bi-eraser me-1"></i>Hapus</button>
+      <button type="button" class="btn btn-sm btn-outline-success no-print" onclick="confirmSig()"><i class="bi bi-check2 me-1"></i>Konfirmasi TTD</button>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <div class="p-3 bg-light rounded">
+      <div><span class="fw-semibold small">Status TTD:</span> <span id="ttdSt" class="badge bg-secondary">Belum TTD</span></div>
+      <div class="mt-2 small"><span class="fw-semibold">Waktu:</span> <span id="ttdTs">—</span></div>
+      <div class="mt-1 small"><span class="fw-semibold">Dokter:</span> <span id="ttdDr">—</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-3 no-print">
+   <button class="btn btn-secondary btn-sm" onclick="resetResForm()"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
+   <button class="btn btn-warning btn-sm text-dark" onclick="saveResume('Draft')"><i class="bi bi-floppy me-1"></i>Simpan Draft</button>
+   <button class="btn btn-success btn-sm" onclick="saveResume('Final')"><i class="bi bi-check-circle me-1"></i>Simpan & Final</button>
+   <button class="btn btn-info btn-sm text-white" onclick="cetakDraft()"><i class="bi bi-printer me-1"></i>Cetak Resume</button>
+  </div>
+ </div>
+
+ <!-- DAFTAR RESUME -->
+ <div class="pg" id="pg-daftarResume">
+  <h5 class="fw-bold mb-3">📋 Daftar Resume Medis</h5>
+  <div class="cc"><div class="cc-h">Semua Resume
+   <div class="d-flex gap-2 flex-wrap">
+    <input class="form-control form-control-sm" style="width:200px" id="sResume" placeholder="Cari RM/Nama…" oninput="renderResume()">
+    <select class="form-select form-select-sm" style="width:165px" id="fResSt" onchange="renderResume()">
+     <option value="">Semua Status</option><option>Draft</option><option>Review</option><option>Menunggu Coding</option><option>Sudah Coding</option><option>QC</option><option>Final</option>
+    </select>
+   </div>
+  </div>
+  <div class="cc-b"><div class="table-responsive"><table class="table table-sm table-hover">
+   <thead class="table-dark"><tr><th>No. Resume</th><th>No. RM</th><th>Nama</th><th>Tgl Masuk</th><th>DPJP</th><th>Diagnosis Utama</th><th>Status</th><th>Lengkap</th><th></th></tr></thead>
+   <tbody id="tbResume"></tbody></table></div></div></div>
+ </div>
+ <!-- CODING ICD-10 -->
+ <div class="pg" id="pg-codingIcd10">
+  <h5 class="fw-bold mb-3">🏷️ Coding ICD-10</h5>
+  <div class="cc"><div class="cc-h">Resume Menunggu / Sudah Coding ICD-10</div>
+   <div class="cc-b"><div class="table-responsive"><table class="table table-sm table-hover">
+    <thead class="table-dark"><tr><th>No. Resume</th><th>Nama Pasien</th><th>Diagnosis Utama</th><th>ICD-10 Saat Ini</th><th>Status</th><th></th></tr></thead>
+    <tbody id="tbCIcd10"></tbody></table></div></div></div>
+ </div>
+
+ <!-- CODING ICD-9-CM -->
+ <div class="pg" id="pg-codingIcd9">
+  <h5 class="fw-bold mb-3">🏷️ Coding ICD-9-CM</h5>
+  <div class="cc"><div class="cc-h">Resume Menunggu / Sudah Coding Prosedur</div>
+   <div class="cc-b"><div class="table-responsive"><table class="table table-sm table-hover">
+    <thead class="table-dark"><tr><th>No. Resume</th><th>Nama Pasien</th><th>Prosedur/Tindakan</th><th>ICD-9 Saat Ini</th><th></th></tr></thead>
+    <tbody id="tbCIcd9"></tbody></table></div></div></div>
+ </div>
+
+ <!-- QC CODING -->
+ <div class="pg" id="pg-qcCoding">
+  <h5 class="fw-bold mb-3">🛡️ Quality Control Coding</h5>
+  <div class="row g-3 mb-3" id="qcStat"></div>
+  <div class="cc"><div class="cc-h">Daftar Resume untuk QC</div>
+   <div class="cc-b"><div class="table-responsive"><table class="table table-sm table-hover">
+    <thead class="table-dark"><tr><th>No. Resume</th><th>Nama</th><th>ICD-10</th><th>ICD-9-CM</th><th>Status QC</th><th>Catatan QC</th><th></th></tr></thead>
+    <tbody id="tbQC"></tbody></table></div></div></div>
+ </div>
+
+ <!-- LAPORAN -->
+ <div class="pg" id="pg-laporan">
+  <h5 class="fw-bold mb-3">📊 Laporan & Rekapitulasi</h5>
+  <ul class="nav nav-tabs mb-3">
+   <li class="nav-item"><a class="nav-link active" href="#" id="ltRekap" onclick="showLap('rekap');return false">Rekap Resume</a></li>
+   <li class="nav-item"><a class="nav-link" href="#" id="ltTop10" onclick="showLap('top10');return false">Top 10 Diagnosis</a></li>
+   <li class="nav-item"><a class="nav-link" href="#" id="ltLos" onclick="showLap('los');return false">LOS</a></li>
+   <li class="nav-item"><a class="nav-link" href="#" id="ltLengkap" onclick="showLap('lengkap');return false">Kelengkapan</a></li>
+  </ul>
+  <div id="lapRekap">
+   <div class="row g-3 mb-3" id="rekapStat"></div>
+   <div class="cc"><div class="cc-h">Rekapitulasi Resume
+    <button class="btn btn-sm btn-outline-danger no-print" onclick="window.print()"><i class="bi bi-printer me-1"></i>Cetak</button>
+   </div>
+   <div class="cc-b"><div class="table-responsive"><table class="table table-sm">
+    <thead class="table-dark"><tr><th>No. Resume</th><th>Nama</th><th>Tgl Masuk</th><th>Tgl Keluar</th><th>Diagnosis Utama</th><th>ICD-10</th><th>Status</th></tr></thead>
+    <tbody id="tbRekap"></tbody></table></div></div></div>
+  </div>
+  <div id="lapTop10" style="display:none"><div class="cc"><div class="cc-h">Top 10 Diagnosis</div><div class="cc-b" style="height:300px;position:relative"><canvas id="cLapTop"></canvas></div></div></div>
+  <div id="lapLos" style="display:none"><div class="cc"><div class="cc-h">Length of Stay per Ruang</div><div class="cc-b" style="height:300px;position:relative"><canvas id="cLapLos"></canvas></div></div></div>
+  <div id="lapLengkap" style="display:none"><div class="cc"><div class="cc-h">Kelengkapan Mandatory Field</div><div class="cc-b" style="height:300px;position:relative"><canvas id="cLapLengkap"></canvas></div></div></div>
+ </div>
+
+ <!-- PEMETAAN KASUS -->
+ <div class="pg" id="pg-pemetaan">
+  <h5 class="fw-bold mb-3">🗺️ Pemetaan Kasus</h5>
+  <div class="row g-2 mb-3">
+   <div class="col-md-3"><select class="form-select form-select-sm" id="pmJK" onchange="renderPeta()"><option value="">Semua JK</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+   <div class="col-md-4"><input class="form-control form-control-sm" id="pmDiag" placeholder="Filter diagnosis…" oninput="renderPeta()"></div>
+  </div>
+  <div class="row g-3 mb-3">
+   <div class="col-lg-6"><div class="cc"><div class="cc-h">Distribusi Usia</div><div class="cc-b" style="height:240px;position:relative"><canvas id="cUsia"></canvas></div></div></div>
+   <div class="col-lg-6"><div class="cc"><div class="cc-h">Distribusi per Ruang</div><div class="cc-b" style="height:240px;position:relative"><canvas id="cRuang"></canvas></div></div></div>
+  </div>
+  <div class="cc"><div class="cc-h">Tabel Distribusi Kasus</div>
+   <div class="cc-b"><div class="table-responsive"><table class="table table-sm">
+    <thead class="table-dark"><tr><th>Diagnosis</th><th>ICD-10</th><th>Laki-laki</th><th>Perempuan</th><th>Total</th><th>Ruang</th></tr></thead>
+    <tbody id="tbPeta"></tbody></table></div></div></div>
+ </div>
+ <!-- ABK-KES -->
+ <div class="pg" id="pg-abkkes">
+  <h5 class="fw-bold mb-3">⚖️ Perhitungan ABK-Kes — Unit Koding Rekam Medis</h5>
+  <div class="row g-3">
+   <div class="col-md-5">
+    <div class="fs"><div class="fs-t">Input Parameter ABK-Kes</div>
+     <div class="mb-2"><label class="form-label small">Total Resume per Tahun</label><input type="number" class="form-control form-control-sm" id="abkR" value="1200"></div>
+     <div class="mb-2"><label class="form-label small">Jumlah Petugas Coding Saat Ini</label><input type="number" class="form-control form-control-sm" id="abkP" value="2"></div>
+     <div class="mb-2"><label class="form-label small">Rata-rata Waktu Coding per Resume (menit)</label><input type="number" class="form-control form-control-sm" id="abkW" value="15"></div>
+     <div class="mb-2"><label class="form-label small">Hari Kerja Efektif per Tahun</label><input type="number" class="form-control form-control-sm" id="abkH" value="235"></div>
+     <div class="mb-2"><label class="form-label small">Jam Kerja per Hari</label><input type="number" class="form-control form-control-sm" id="abkJ" value="7"></div>
+     <div class="mb-2"><label class="form-label small">Faktor Kelonggaran (%)</label><input type="number" class="form-control form-control-sm" id="abkF" value="20"></div>
+     <button class="btn btn-primary w-100 mt-2" onclick="hitungABK()"><i class="bi bi-calculator me-1"></i>Hitung ABK-Kes</button>
+    </div>
+   </div>
+   <div class="col-md-7"><div id="abkResult"></div></div>
+  </div>
+ </div>
+
+ <!-- AKREDITASI SNARS -->
+ <div class="pg" id="pg-akreditasi">
+  <h5 class="fw-bold mb-3">🏆 Akreditasi SNARS — Checklist Kelengkapan Resume Medis</h5>
+  <div class="row g-3 mb-3" id="snarsStat"></div>
+  <div class="cc"><div class="cc-h">Checklist Standar SNARS Terkait Resume Medis</div>
+   <div class="cc-b"><div class="table-responsive"><table class="table table-sm">
+    <thead class="table-dark"><tr><th>Standar</th><th>Elemen Penilaian</th><th>Status</th><th>Bukti/Catatan</th><th>PIC</th><th></th></tr></thead>
+    <tbody id="tbSnars"></tbody></table></div></div></div>
+ </div>
+
+ <!-- NOTIFIKASI -->
+ <div class="pg" id="pg-notifikasi">
+  <h5 class="fw-bold mb-3">🔔 Notifikasi</h5>
+  <div class="d-flex gap-2 mb-3 flex-wrap">
+   <button class="btn btn-sm btn-outline-secondary no-print" onclick="renderNotif('all')">Semua</button>
+   <button class="btn btn-sm btn-outline-danger no-print" onclick="renderNotif('unread')">Belum Dibaca</button>
+   <button class="btn btn-sm btn-outline-success no-print" onclick="markAllRead()">Tandai Semua Dibaca</button>
+  </div>
+  <div id="notifList"></div>
+ </div>
+
+ <!-- AUDIT TRAIL -->
+ <div class="pg" id="pg-auditTrail">
+  <h5 class="fw-bold mb-3">📋 Audit Trail</h5>
+  <div class="cc"><div class="cc-h">Log Aktivitas Sistem
+   <button class="btn btn-sm btn-outline-success no-print" onclick="exportAudit()"><i class="bi bi-download me-1"></i>Export CSV</button>
+  </div>
+  <div class="cc-b">
+   <div class="row g-2 mb-3">
+    <div class="col-md-4"><input class="form-control form-control-sm" id="auditQ" placeholder="Cari user/aksi…" oninput="renderAudit()"></div>
+    <div class="col-md-3"><select class="form-select form-select-sm" id="auditMod" onchange="renderAudit()">
+     <option value="">Semua Modul</option><option>Login</option><option>Pasien</option><option>Resume</option><option>Coding</option><option>Master Data</option>
+    </select></div>
+   </div>
+   <div class="table-responsive"><table class="table table-sm table-hover">
+    <thead class="table-dark"><tr><th>Waktu</th><th>User</th><th>Peran</th><th>Modul</th><th>Aksi</th><th>Detail</th><th>IP</th></tr></thead>
+    <tbody id="tbAudit"></tbody></table></div>
+  </div></div>
+ </div>
+
+</div><!-- end #ct -->
+</div><!-- end #app -->
+<div class="tw" id="tw"></div>
+<div id="modalArea"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const USERS=[
+ {id:1,username:'admin',password:'admin123',name:'Admin RMIK',role:'Admin RMIK'},
+ {id:2,username:'dokter',password:'dokter123',name:'dr. Budi Santoso, Sp.PD',role:'Dokter DPJP'},
+ {id:3,username:'perawat',password:'perawat123',name:'Siti Rahayu, S.Kep',role:'Perawat'},
+ {id:4,username:'coder',password:'coder123',name:'Dewi Anggraini',role:'Petugas Coding'},
+ {id:5,username:'karu',password:'karu123',name:'Hendra Kepala RM',role:'Kepala Rekam Medis'},
+ {id:6,username:'mahasiswa',password:'mhs123',name:'Mahasiswa Capstone',role:'Mahasiswa Capstone'}
+];
+const DOKTER=[
+ {id:1,nama:'dr. Budi Santoso, Sp.PD',sip:'SIP-001/2024',spesialis:'Penyakit Dalam',telp:'08111000001',status:'Aktif'},
+ {id:2,nama:'dr. Sari Dewi, Sp.B',sip:'SIP-002/2024',spesialis:'Bedah Umum',telp:'08111000002',status:'Aktif'},
+ {id:3,nama:'dr. Andi Rahman, Sp.OG',sip:'SIP-003/2024',spesialis:'Obstetri & Ginekologi',telp:'08111000003',status:'Aktif'},
+ {id:4,nama:'dr. Lisa Hartono, Sp.A',sip:'SIP-004/2024',spesialis:'Anak',telp:'08111000004',status:'Aktif'},
+ {id:5,nama:'dr. Farhan Malik, Sp.JP',sip:'SIP-005/2024',spesialis:'Jantung & Pembuluh Darah',telp:'08111000005',status:'Aktif'},
+ {id:6,nama:'dr. Nurul Hidayah, Sp.N',sip:'SIP-006/2024',spesialis:'Neurologi',telp:'08111000006',status:'Aktif'}
+];
+const PERAWAT=[{id:1,nama:'Siti Rahayu, S.Kep',unit:'Interna',telp:'08222000001'},{id:2,nama:'Ahmad Fauzi, S.Kep',unit:'Bedah',telp:'08222000002'},{id:3,nama:'Rina Susanti, S.Kep',unit:'ICU',telp:'08222000003'}];
+const RUANG=[{id:1,nama:'Ruang Interna',kapasitas:20},{id:2,nama:'Ruang Bedah',kapasitas:15},{id:3,nama:'Ruang Kebidanan',kapasitas:18},{id:4,nama:'Ruang Anak',kapasitas:12},{id:5,nama:'ICU',kapasitas:8},{id:6,nama:'Ruang Jantung',kapasitas:10},{id:7,nama:'Ruang Saraf',kapasitas:14},{id:8,nama:'NICU',kapasitas:6}];
+</script>
+<script>
+ const ICD10 =[
+ {id: 1, kode: 'A00', deskripsi: 'Cholera', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 2, kode: 'A00.0', deskripsi: 'Cholera due to vibrio cholerae 01, biovar cholerae', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 3, kode: 'A00.1', deskripsi: 'Cholera due to vibrio cholerae 01, biovar eltor', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 4, kode: 'A00.9', deskripsi: 'Cholera, unspecified', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 5, kode: 'A01', deskripsi: 'Typhoid and paratyphoid fevers', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 6, kode: 'A01.0', deskripsi: 'Typhoid fever', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 7, kode: 'A01.1', deskripsi: 'Paratyphoid fever a', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 8, kode: 'A01.2', deskripsi: 'Paratyphoid fever b', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 9, kode: 'A01.3', deskripsi: 'Paratyphoid fever c', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 10, kode: 'A01.4', deskripsi: 'Paratyphoid fever, unspecified', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 11, kode: 'A02', deskripsi: 'Other salmonella infections', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 12, kode: 'A02.0', deskripsi: 'Salmonella enteritis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 13, kode: 'A02.1', deskripsi: 'Salmonella septicaemia', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 14, kode: 'A02.2', deskripsi: 'Localized salmonella infections', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 15, kode: 'A02.8', deskripsi: 'Other specified salmonella infections', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 16, kode: 'A02.9', deskripsi: 'Salmonella infection, unspecified', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 17, kode: 'A03', deskripsi: 'Shigellosis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 18, kode: 'A03.0', deskripsi: 'Shigellosis due to shigella dysenteriae', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 19, kode: 'A03.1', deskripsi: 'Shigellosis due to shigella flexneri', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 20, kode: 'A03.2', deskripsi: 'Shigellosis due to shigella boydii', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 21, kode: 'A03.3', deskripsi: 'Shigellosis due to shigella sonnei', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 22, kode: 'A03.8', deskripsi: 'Other shigellosis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 23, kode: 'A03.9', deskripsi: 'Shigellosis, unspecified', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 24, kode: 'A04', deskripsi: 'Other bacterial intestinal infections', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 25, kode: 'A04.0', deskripsi: 'Enteropathogenic escherichia coli infection', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 26, kode: 'A04.1', deskripsi: 'Enterotoxigenic escherichia coli infection', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 27, kode: 'A04.2', deskripsi: 'Enteroinvasive escherichia coli infection', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 28, kode: 'A04.3', deskripsi: 'Enterohaemorrhagic escherichia coli infection', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 29, kode: 'A04.4', deskripsi: 'Other intestinal escherichia coli infections', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 30, kode: 'A04.5', deskripsi: 'Campylobacter enteritis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 31, kode: 'A04.6', deskripsi: 'Enteritis due to yersinia enterocolitica', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 32, kode: 'A04.7', deskripsi: 'Enterocolitis due to clostridium difficile', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 33, kode: 'A04.8', deskripsi: 'Other specified bacterial intestinal infections', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 34, kode: 'A04.9', deskripsi: 'Bacterial intestinal infection, unspecified', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 35, kode: 'A05', deskripsi: 'Other bacterial foodborne intoxications, not elsewhere classified', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 36, kode: 'A05.0', deskripsi: 'Foodborne staphylococcal intoxication', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 37, kode: 'A05.1', deskripsi: 'Botulism', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 38, kode: 'A05.2', deskripsi: 'Foodborne clostridium perfringens intoxication', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 39, kode: 'A05.3', deskripsi: 'Foodborne vibrio parahaemolyticus intoxication', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 40, kode: 'A05.4', deskripsi: 'Foodborne bacillus cereus intoxication', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 41, kode: 'A05.8', deskripsi: 'Other specified bacterial foodborne intoxications', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 42, kode: 'A05.9', deskripsi: 'Bacterial foodborne intoxication, unspecified', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 43, kode: 'A06', deskripsi: 'Amoebiasis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 44, kode: 'A06.0', deskripsi: 'Acute amoebic dysentery', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 45, kode: 'A06.1', deskripsi: 'Chronic intestinal amoebiasis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 46, kode: 'A06.2', deskripsi: 'Amoebic nondysenteric colitis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 47, kode: 'A06.3', deskripsi: 'Amoeboma of intestine', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 48, kode: 'A06.4', deskripsi: 'Amoebic liver abscess', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 49, kode: 'A06.5', deskripsi: 'Amoebic lung abscess', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 50, kode: 'A06.6', deskripsi: 'Amoebic brain abscess', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 51, kode: 'A06.7', deskripsi: 'Cutaneous amoebiasis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 52, kode: 'A06.8', deskripsi: 'Amoebic infection of other sites', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 53, kode: 'A06.9', deskripsi: 'Amoebiasis, unspecified', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 54, kode: 'A07', deskripsi: 'Other protozoal intestinal diseases', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 55, kode: 'A07.0', deskripsi: 'Balantidiasis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 56, kode: 'A07.1', deskripsi: 'Giardiasis [lambliasis]', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 57, kode: 'A07.2', deskripsi: 'Cryptosporidiosis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 58, kode: 'A07.3', deskripsi: 'Isosporiasis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 59, kode: 'A07.8', deskripsi: 'Other specified protozoal intestinal diseases', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 60, kode: 'A07.9', deskripsi: 'Protozoal intestinal disease, unspecified', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 61, kode: 'A08', deskripsi: 'Viral and other specified intestinal infections', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 62, kode: 'A08.0', deskripsi: 'Rotaviral enteritis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 63, kode: 'A08.1', deskripsi: 'Acute gastroenteropathy due to norwalk agent', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 64, kode: 'A08.2', deskripsi: 'Adenoviral enteritis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 65, kode: 'A08.3', deskripsi: 'Other viral enteritis', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 66, kode: 'A08.4', deskripsi: 'Viral intestinal infection, unspecified', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 67, kode: 'A08.5', deskripsi: 'Other specified intestinal infections', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 68, kode: 'A09', deskripsi: 'Diarrhoea and gastroenteritis of presumed infectious origin', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 69, kode: 'A09.0', deskripsi: 'Other and unspecified gastroenteritis and colitis of infectious origin', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 70, kode: 'A09.9', deskripsi: 'Gastroenteritis and colitis of unspecified origin', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 71, kode: 'A15', deskripsi: 'Respiratory tuberculosis, bacteriologically and histologically confirmed', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 72, kode: 'A15.0', deskripsi: 'Tb lung confirm sputum microscopy with or without culture', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 73, kode: 'A15.1', deskripsi: 'Tuberculosis of lung, confirmed by culture only', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 74, kode: 'A15.2', deskripsi: 'Tuberculosis of lung, confirmed histologically', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 75, kode: 'A15.3', deskripsi: 'Tuberculosis of lung, confirmed by unspecified means', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ {id: 76, kode: 'A15.4', deskripsi: 'Tb intrathoracic lymph nodes confirm bact histologically', chapter: 'I - Penyakit Infeksi dan Penyakit Parasit Tertentu', status: 'Aktif'},
+ 
+const ICD9=[
+ {id:1,kode:'47.09',deskripsi:'Apendektomi laparoskopik',kategori:'Operasi Digestif',status:'Aktif'},
+ {id:2,kode:'74.1',deskripsi:'Seksio sesarea rendah transversal',kategori:'Operasi Obstetrik',status:'Aktif'},
+ {id:3,kode:'88.72',deskripsi:'Ekokardiografi diagnostik',kategori:'Prosedur Diagnostik',status:'Aktif'},
+ {id:4,kode:'99.04',deskripsi:'Transfusi darah merah pekat',kategori:'Tindakan Medis',status:'Aktif'},
+ {id:5,kode:'96.04',deskripsi:'Intubasi endotrakeal',kategori:'Tindakan Airway',status:'Aktif'},
+ {id:6,kode:'87.44',deskripsi:'Foto Rontgen thorax',kategori:'Prosedur Radiologi',status:'Aktif'},
+ {id:7,kode:'54.51',deskripsi:'Laparoskopi diagnostik',kategori:'Operasi Digestif',status:'Aktif'},
+ {id:8,kode:'39.95',deskripsi:'Hemodialisis',kategori:'Terapi Pengganti Ginjal',status:'Aktif'},
+ {id:9,kode:'51.23',deskripsi:'Laparoskopik kolesistektomi',kategori:'Operasi Digestif',status:'Aktif'},
+ {id:10,kode:'77.51',deskripsi:'Amputasi jari kaki',kategori:'Operasi Ortopedi',status:'Aktif'}
+];
+const OBAT=[
+ {id:1,nama:'Amoxicillin 500mg',satuan:'Kapsul',golongan:'Antibiotik'},
+ {id:2,nama:'Parasetamol 500mg',satuan:'Tablet',golongan:'Analgetik'},
+ {id:3,nama:'Metformin 500mg',satuan:'Tablet',golongan:'Antidiabetik'},
+ {id:4,nama:'Amlodipine 5mg',satuan:'Tablet',golongan:'Antihipertensi'},
+ {id:5,nama:'Omeprazole 20mg',satuan:'Kapsul',golongan:'Antasida'},
+ {id:6,nama:'Furosemide 40mg',satuan:'Tablet',golongan:'Diuretik'},
+ {id:7,nama:'Aspirin 80mg',satuan:'Tablet',golongan:'Antiplatelet'},
+ {id:8,nama:'NaCl 0.9% 500ml',satuan:'Flacon',golongan:'Cairan Infus'}
+];
+</script>
+<script>
+const PASIEN=[
+ {id:1,rm:'000001',nik:'3174010101800001',nama:'Ahmad Rizal',jk:'Laki-laki',tglLahir:'1980-01-01',umur:44,alamat:'Jl. Kebon Jeruk No.1',telp:'08100000001',penjamin:'BPJS Kesehatan',sep:'1234567890',ruang:'Ruang Interna',kelas:'Kelas II',dpjp:'dr. Budi Santoso, Sp.PD',tglMasuk:'2024-01-10',tglKeluar:'2024-01-15',status:'Rawat Inap'},
+ {id:2,rm:'000002',nik:'3174020202850002',nama:'Siti Aminah',jk:'Perempuan',tglLahir:'1985-02-02',umur:39,alamat:'Jl. Merdeka No.5',telp:'08100000002',penjamin:'BPJS Kesehatan',sep:'2345678901',ruang:'Ruang Kebidanan',kelas:'Kelas I',dpjp:'dr. Andi Rahman, Sp.OG',tglMasuk:'2024-02-05',tglKeluar:'2024-02-07',status:'Rawat Inap'},
+ {id:3,rm:'000003',nik:'3174030303900003',nama:'Budi Prasetyo',jk:'Laki-laki',tglLahir:'1990-03-03',umur:34,alamat:'Jl. Sudirman No.10',telp:'08100000003',penjamin:'Asuransi Swasta',sep:'',ruang:'Ruang Bedah',kelas:'VIP',dpjp:'dr. Sari Dewi, Sp.B',tglMasuk:'2024-02-10',tglKeluar:'2024-02-14',status:'Rawat Inap'},
+ {id:4,rm:'000004',nik:'3174040404750004',nama:'Dewi Sartika',jk:'Perempuan',tglLahir:'1975-04-04',umur:49,alamat:'Jl. Thamrin No.3',telp:'08100000004',penjamin:'Umum/Pribadi',sep:'',ruang:'Ruang Interna',kelas:'Kelas III',dpjp:'dr. Budi Santoso, Sp.PD',tglMasuk:'2024-03-01',tglKeluar:'2024-03-05',status:'Rawat Inap'},
+ {id:5,rm:'000005',nik:'3174050505200005',nama:'Bayi Siti Aminah',jk:'Laki-laki',tglLahir:'2024-01-15',umur:0,alamat:'Jl. Merdeka No.5',telp:'',penjamin:'BPJS Kesehatan',sep:'5678901234',ruang:'NICU',kelas:'Kelas II',dpjp:'dr. Lisa Hartono, Sp.A',tglMasuk:'2024-01-15',tglKeluar:'2024-01-20',status:'Rawat Inap'},
+ {id:6,rm:'000006',nik:'3174060606650006',nama:'Hendra Gunawan',jk:'Laki-laki',tglLahir:'1965-06-06',umur:59,alamat:'Jl. HR Rasuna Said No.7',telp:'08100000006',penjamin:'BPJS Kesehatan',sep:'6789012345',ruang:'Ruang Jantung',kelas:'Kelas I',dpjp:'dr. Farhan Malik, Sp.JP',tglMasuk:'2024-03-10',tglKeluar:'2024-03-15',status:'Rawat Inap'},
+ {id:7,rm:'000007',nik:'3174070707920007',nama:'Rina Fitriani',jk:'Perempuan',tglLahir:'1992-07-07',umur:32,alamat:'Jl. Gatot Subroto No.2',telp:'08100000007',penjamin:'BPJS Kesehatan',sep:'7890123456',ruang:'Ruang Saraf',kelas:'Kelas II',dpjp:'dr. Nurul Hidayah, Sp.N',tglMasuk:'2024-04-01',tglKeluar:'2024-04-08',status:'Rawat Inap'},
+ {id:8,rm:'000008',nik:'3174080808700008',nama:'Sutrisno Hadi',jk:'Laki-laki',tglLahir:'1970-08-08',umur:54,alamat:'Jl. Casablanca No.15',telp:'08100000008',penjamin:'Asuransi Swasta',sep:'',ruang:'Ruang Interna',kelas:'VIP',dpjp:'dr. Budi Santoso, Sp.PD',tglMasuk:'2024-04-10',tglKeluar:'2024-04-13',status:'Rawat Inap'},
+ {id:9,rm:'000009',nik:'3174090909880009',nama:'Maya Putri',jk:'Perempuan',tglLahir:'1988-09-09',umur:36,alamat:'Jl. Diponegoro No.4',telp:'08100000009',penjamin:'BPJS Kesehatan',sep:'9012345678',ruang:'Ruang Anak',kelas:'Kelas II',dpjp:'dr. Lisa Hartono, Sp.A',tglMasuk:'2024-05-01',tglKeluar:'2024-05-04',status:'Rawat Inap'},
+ {id:10,rm:'000010',nik:'3174101010820010',nama:'Eko Wibowo',jk:'Laki-laki',tglLahir:'1982-10-10',umur:42,alamat:'Jl. Imam Bonjol No.9',telp:'08100000010',penjamin:'BPJS Kesehatan',sep:'0123456789',ruang:'Ruang Bedah',kelas:'Kelas I',dpjp:'dr. Sari Dewi, Sp.B',tglMasuk:'2024-05-12',tglKeluar:'2024-05-16',status:'Rawat Inap'}
+];
+const RESUME=[
+ {id:1,noResume:'RES-2024-0001',pasienId:1,rm:'000001',nama:'Ahmad Rizal',tglMasuk:'2024-01-10',tglKeluar:'2024-01-15',lama:5,ruang:'Ruang Interna',kelas:'Kelas II',dpjp:'dr. Budi Santoso, Sp.PD',konsulen:'',anamnesis:'Pasien sesak napas 3 hari, riwayat HT dan DM, perokok aktif 20 tahun.',td:'140/90',nadi:'92',suhu:'38.5',rr:'24',lab:'Leukosit 14.000/uL, CRP (+)',penunjang:'Foto thorax: infiltrat paru kanan bawah',diagMasuk:'Sesak napas',diagUtama:'Pneumonia lobaris',icd10Utama:'J18.0',diagSekunder:[{nama:'Hipertensi Esensial',icd10:'I10'},{nama:'Diabetes Melitus Tipe 2',icd10:'E11.9'}],prosedur:[{nama:'Foto Rontgen Thorax',icd9:'87.44'}],terapi:'Amoxicillin 500mg 3x1, Parasetamol 500mg 3x1 PRN, Nebulisasi Salbutamol',instruksi:'Kontrol 1 minggu, hindari asap rokok, makan teratur',kontrol:'Poli Penyakit Dalam 22 Jan 2024',kondisi:'Diijinkan Pulang',rujukan:'',status:'Final',ttd:true,ttdTimestamp:'15/01/2024 10:30',coder:'coder',icdVerified:true,qcStatus:'Lulus',qcCatatan:'QC lulus',completeness:100},
+ {id:2,noResume:'RES-2024-0002',pasienId:2,rm:'000002',nama:'Siti Aminah',tglMasuk:'2024-02-05',tglKeluar:'2024-02-07',lama:2,ruang:'Ruang Kebidanan',kelas:'Kelas I',dpjp:'dr. Andi Rahman, Sp.OG',konsulen:'',anamnesis:'G2P1A0 hamil 38 minggu, his teratur, ketuban pecah 2 jam.',td:'120/80',nadi:'84',suhu:'36.8',rr:'18',lab:'Hb 11.5 g/dl',penunjang:'USG: janin presentasi kepala, DJJ 148x/mnt',diagMasuk:'Inpartu kala I aktif',diagUtama:'Persalinan tunggal spontan',icd10Utama:'O80',diagSekunder:[],prosedur:[],terapi:'Tablet Fe 1x1, Vitamin A, Parasetamol PRN',instruksi:'ASI eksklusif 6 bulan, kontrol 1 minggu',kontrol:'Poli Kebidanan 14 Feb 2024',kondisi:'Diijinkan Pulang',rujukan:'',status:'Final',ttd:true,ttdTimestamp:'07/02/2024 09:15',coder:'coder',icdVerified:true,qcStatus:'Lulus',qcCatatan:'QC lulus',completeness:100},
+ {id:3,noResume:'RES-2024-0003',pasienId:3,rm:'000003',nama:'Budi Prasetyo',tglMasuk:'2024-02-10',tglKeluar:'2024-02-14',lama:4,ruang:'Ruang Bedah',kelas:'VIP',dpjp:'dr. Sari Dewi, Sp.B',konsulen:'',anamnesis:'Nyeri perut kanan bawah 2 hari, mual muntah, demam.',td:'130/85',nadi:'100',suhu:'38.9',rr:'20',lab:'Leukosit 16.200/uL',penunjang:'USG abdomen: apendisitis akut',diagMasuk:'Nyeri perut kanan bawah',diagUtama:'Apendisitis akut',icd10Utama:'K35.8',diagSekunder:[],prosedur:[{nama:'Apendektomi Laparoskopik',icd9:'47.09'}],terapi:'Metronidazole 500mg 3x1, Paracetamol 500mg PRN',instruksi:'Perawatan luka, diet bertahap, kontrol 1 minggu',kontrol:'Poli Bedah 21 Feb 2024',kondisi:'Diijinkan Pulang',rujukan:'',status:'Menunggu Coding',ttd:true,ttdTimestamp:'14/02/2024 14:00',coder:'',icdVerified:false,qcStatus:'',qcCatatan:'',completeness:90},
+ {id:4,noResume:'RES-2024-0004',pasienId:4,rm:'000004',nama:'Dewi Sartika',tglMasuk:'2024-03-01',tglKeluar:'2024-03-05',lama:4,ruang:'Ruang Interna',kelas:'Kelas III',dpjp:'dr. Budi Santoso, Sp.PD',konsulen:'',anamnesis:'Lemas, poliuri, polidipsi 1 minggu. GDS rumah 320 mg/dl.',td:'150/95',nadi:'88',suhu:'37.0',rr:'18',lab:'GDS 350 mg/dl, HbA1c 10.2%',penunjang:'EKG: sinus ritme normal',diagMasuk:'Hiperglikemia',diagUtama:'Diabetes Melitus Tipe 2',icd10Utama:'E11.9',diagSekunder:[{nama:'Hipertensi Esensial',icd10:'I10'}],prosedur:[],terapi:'Metformin 500mg 3x1, Amlodipine 5mg 1x1',instruksi:'Diet DM, monitoring GDS mandiri, olahraga ringan',kontrol:'Poli Penyakit Dalam 12 Mar 2024',kondisi:'Diijinkan Pulang',rujukan:'',status:'Draft',ttd:false,ttdTimestamp:'',coder:'',icdVerified:false,qcStatus:'',qcCatatan:'',completeness:75},
+ {id:5,noResume:'RES-2024-0005',pasienId:6,rm:'000006',nama:'Hendra Gunawan',tglMasuk:'2024-03-10',tglKeluar:'2024-03-15',lama:5,ruang:'Ruang Jantung',kelas:'Kelas I',dpjp:'dr. Farhan Malik, Sp.JP',konsulen:'dr. Budi Santoso, Sp.PD',anamnesis:'Nyeri dada kiri menjalar ke bahu, keringat dingin, sesak 30 menit.',td:'160/100',nadi:'110',suhu:'37.2',rr:'22',lab:'Troponin T 0.87, CKMB 68',penunjang:'EKG: ST elevasi II, III, aVF',diagMasuk:'Nyeri dada akut',diagUtama:'Infark miokard akut',icd10Utama:'I21.9',diagSekunder:[{nama:'Hipertensi Esensial',icd10:'I10'}],prosedur:[{nama:'Ekokardiografi Diagnostik',icd9:'88.72'}],terapi:'Aspirin 80mg, Clopidogrel 75mg, Atorvastatin 40mg, Bisoprolol 2.5mg',instruksi:'Aktivitas bertahap, stop merokok, diet rendah lemak',kontrol:'Poli Jantung 22 Mar 2024',kondisi:'Diijinkan Pulang',rujukan:'',status:'Sudah Coding',ttd:true,ttdTimestamp:'15/03/2024 11:00',coder:'coder',icdVerified:true,qcStatus:'',qcCatatan:'',completeness:95}
+];
+</script>
+<script>
+const AUDIT=[
+ {id:1,waktu:'10/01/2024 08:00',user:'admin',peran:'Admin RMIK',modul:'Login',aksi:'Login Berhasil',detail:'Login dari Chrome',ip:'192.168.1.10'},
+ {id:2,waktu:'10/01/2024 08:10',user:'admin',peran:'Admin RMIK',modul:'Pasien',aksi:'Tambah Pasien',detail:'RM-2024-00001 Ahmad Rizal',ip:'192.168.1.10'},
+ {id:3,waktu:'10/01/2024 09:00',user:'dokter',peran:'Dokter DPJP',modul:'Resume',aksi:'Buat Resume',detail:'RES-2024-0001 — Ahmad Rizal',ip:'192.168.1.11'},
+ {id:4,waktu:'15/01/2024 10:30',user:'dokter',peran:'Dokter DPJP',modul:'Resume',aksi:'Tanda Tangan Digital',detail:'TTD RES-2024-0001',ip:'192.168.1.11'},
+ {id:5,waktu:'15/01/2024 11:00',user:'coder',peran:'Petugas Coding',modul:'Coding',aksi:'Coding ICD-10',detail:'J18.0 → RES-2024-0001',ip:'192.168.1.12'},
+ {id:6,waktu:'07/02/2024 09:15',user:'dokter',peran:'Dokter DPJP',modul:'Resume',aksi:'Final Resume',detail:'RES-2024-0002 di-finalisasi',ip:'192.168.1.11'},
+ {id:7,waktu:'15/03/2024 14:00',user:'karu',peran:'Kepala Rekam Medis',modul:'Laporan',aksi:'Export Laporan',detail:'Rekap resume Maret 2024',ip:'192.168.1.13'},
+ {id:8,waktu:'16/03/2024 10:00',user:'coder',peran:'Petugas Coding',modul:'Coding',aksi:'Coding ICD-10',detail:'I21.9 → RES-2024-0005',ip:'192.168.1.12'},
+ {id:9,waktu:'05/04/2024 09:00',user:'coder',peran:'Petugas Coding',modul:'Coding',aksi:'QC Lulus',detail:'QC lulus RES-2024-0001',ip:'192.168.1.12'},
+ {id:10,waktu:'01/05/2024 08:00',user:'mahasiswa',peran:'Mahasiswa Capstone',modul:'Login',aksi:'Login Berhasil',detail:'Akses simulasi capstone',ip:'192.168.1.20'}
+];
+const NOTIF=[
+ {id:1,judul:'Resume Draft Belum Dilengkapi',isi:'RES-2024-0004 (Dewi Sartika) masih Draft. Harap segera dilengkapi.',tipe:'warning',read:false,waktu:'05/03/2024 09:00'},
+ {id:2,judul:'Resume Menunggu Coding',isi:'RES-2024-0003 (Budi Prasetyo) sudah TTD dan menunggu coding ICD.',tipe:'info',read:false,waktu:'14/02/2024 15:00'},
+ {id:3,judul:'Resume Belum Tanda Tangan',isi:'RES-2024-0004 (Dewi Sartika) belum ditandatangani DPJP.',tipe:'danger',read:false,waktu:'05/03/2024 10:00'},
+ {id:4,judul:'QC Menunggu Proses',isi:'RES-2024-0005 sudah di-coding dan siap di-QC.',tipe:'warning',read:false,waktu:'16/03/2024 11:00'},
+ {id:5,judul:'Laporan Bulanan Tersedia',isi:'Data rekap April 2024 tersedia di menu Laporan.',tipe:'success',read:true,waktu:'01/05/2024 08:00'}
+];
+const SNARS=[
+ {id:1,standar:'MKI 19',ep:'Resume medis memuat diagnosis utama',status:'Terpenuhi',bukti:'Mandatory field diagnosis utama',pic:'Admin RMIK'},
+ {id:2,standar:'MKI 19.1',ep:'Resume memuat diagnosis sekunder/komorbid',status:'Terpenuhi',bukti:'Multi-entry diagnosis sekunder tersedia',pic:'Admin RMIK'},
+ {id:3,standar:'MKI 19.2',ep:'Resume memuat prosedur dan tindakan medis',status:'Terpenuhi',bukti:'Field prosedur dengan kode ICD-9-CM',pic:'Admin RMIK'},
+ {id:4,standar:'MKI 19.3',ep:'Resume memuat kondisi pasien saat pulang',status:'Terpenuhi',bukti:'Mandatory field kondisi pulang',pic:'Admin RMIK'},
+ {id:5,standar:'MKI 19.4',ep:'Resume memuat instruksi follow-up',status:'Terpenuhi',bukti:'Field instruksi pulang dan rencana kontrol',pic:'Dokter'},
+ {id:6,standar:'MKI 20',ep:'Tanda tangan DPJP tersedia pada resume',status:'Terpenuhi',bukti:'Digital signature dengan timestamp',pic:'Dokter'},
+ {id:7,standar:'AP 1',ep:'Asesmen awal pasien terdokumentasi',status:'Terpenuhi',bukti:'Form anamnesis wajib di resume',pic:'Dokter'},
+ {id:8,standar:'AP 1.1',ep:'Pemeriksaan fisik dan TTV terdokumentasi',status:'Terpenuhi',bukti:'Field TD, Nadi, Suhu, RR',pic:'Dokter'},
+ {id:9,standar:'PP 4',ep:'Pengelolaan data hasil laboratorium',status:'Sebagian',bukti:'Input manual, integrasi lab belum penuh',pic:'Admin RMIK'},
+ {id:10,standar:'HPK 2.1',ep:'Edukasi pasien terdokumentasi',status:'Terpenuhi',bukti:'Mandatory field instruksi/edukasi',pic:'Perawat'},
+ {id:11,standar:'MKI 11',ep:'Identifikasi unik pasien (No. RM)',status:'Terpenuhi',bukti:'No. RM auto-generate unik',pic:'Admin RMIK'},
+ {id:12,standar:'MKI 12',ep:'Keamanan dan kerahasiaan rekam medis',status:'Terpenuhi',bukti:'RBAC + Audit Trail + session',pic:'Super Admin'}
+];
+const SWOT={
+ S:['Otomatisasi pengisian data dari e-form','Validasi mandatory field real-time','Tanda tangan digital DPJP terverifikasi','Dashboard analitik komprehensif','Workflow approval multi-tahap terstruktur'],
+ W:['Ketergantungan pada koneksi internet','Membutuhkan pelatihan intensif','Integrasi SIMRS belum sepenuhnya otomatis','Bergantung pada kedisiplinan input dokter'],
+ O:['Meningkatkan mutu kelengkapan rekam medis','Mendukung akreditasi SNARS','Mempercepat klaim BPJS Kesehatan','Sumber data penelitian klinis berbasis bukti','Integrasi SATUSEHAT di fase berikutnya'],
+ T:['Resistensi dokter terhadap sistem baru','Risiko kebocoran data pasien','Perubahan regulasi ICD dan standar coding','Downtime sistem mengganggu layanan','Perubahan kebijakan koding BPJS']
+};
+// ===== STORAGE =====
+const K={users:'rm2_users',dokter:'rm2_dok',perawat:'rm2_per',ruang:'rm2_rng',icd10:'rm2_i10',icd9:'rm2_i9',obat:'rm2_obt',pasien:'rm2_pas',resume:'rm2_res',audit:'rm2_aud',notif:'rm2_ntf',snars:'rm2_sna',swot:'rm2_swt',fails:'rm2_fail',session:'rm2_sess'};
+function load(k){try{return JSON.parse(localStorage.getItem(k))||[];}catch{return[];}}
+function loadObj(k){try{return JSON.parse(localStorage.getItem(k))||{};}catch{return{};}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function initStore(){
+ if(!localStorage.getItem('rm2_init')){
+  save(K.users,USERS);save(K.dokter,DOKTER);save(K.perawat,PERAWAT);save(K.ruang,RUANG);
+  save(K.icd10,ICD10);save(K.icd9,ICD9);save(K.obat,OBAT);save(K.pasien,PASIEN);
+  save(K.resume,RESUME);save(K.audit,AUDIT);save(K.notif,NOTIF);save(K.snars,SNARS);
+  save(K.swot,SWOT);save(K.fails,{});
+  localStorage.setItem('rm2_init','1');
+ } else {
+  // Ensure master data always up-to-date (refresh on every login)
+  const existingIcd10 = load(K.icd10);
+  if(!existingIcd10 || existingIcd10.length === 0 || !existingIcd10.some(x => x.kode && x.kode.startsWith('A'))){
+   save(K.icd10,ICD10);
+  }
+  const existingIcd9 = load(K.icd9);
+  if(!existingIcd9 || existingIcd9.length === 0){
+   save(K.icd9,ICD9);
+  }
+  const existingObat = load(K.obat);
+  if(!existingObat || existingObat.length === 0){
+   save(K.obat,OBAT);
+  }
+ }
+}
+function addAudit(modul,aksi,detail){
+ const al=load(K.audit);
+ al.push({id:Date.now(),waktu:new Date().toLocaleString('id-ID'),user:CU?.username||'—',peran:CU?.role||'—',modul,aksi,detail,ip:'192.168.1.'+Math.floor(Math.random()*40+10)});
+ save(K.audit,al);
+}
+function ensureMasterDataExists(){
+ // Force refresh master data if corrupted or missing and populate cache
+ const checkAndRestore = (key, defaultData) => {
+  const data = load(key);
+  if(!data || !Array.isArray(data) || data.length === 0 || data.length !== defaultData.length){
+   save(key, defaultData);
+   console.log('Restored ' + key);
+   return defaultData;
+  }
+  return data;
+ };
+ CACHE_ICD10 = checkAndRestore(K.icd10, ICD10);
+ CACHE_ICD9 = checkAndRestore(K.icd9, ICD9);
+ CACHE_OBAT = checkAndRestore(K.obat, OBAT);
+ console.log('Cache loaded - ICD10 count:', CACHE_ICD10.length, 'ICD9 count:', CACHE_ICD9.length);
+}
+</script>
+<script>
+var CU=null;
+var CACHE_ICD10 = [];
+var CACHE_ICD9 = [];
+var CACHE_OBAT = [];
+// ===== SESSION & LOGIN =====
+function initApp(){
+ initStore();
+ const s=localStorage.getItem(K.session);
+ if(s){try{CU=JSON.parse(s);startApp();}catch{CU=null;}}
+}
+function doLogin(){
+ const u=(document.getElementById('lUser').value||'').trim().toLowerCase();
+ const p=(document.getElementById('lPass').value||'').trim();
+ const al=document.getElementById('lAlert');
+ al.className='alert d-none mb-3';
+ if(!u||!p){setAlert(al,'Isi username dan password.','warning');return;}
+ const fails=loadObj(K.fails);
+ if(fails[u]&&fails[u].n>=5){
+  const unt=new Date(fails[u].unt);
+  if(new Date()<unt){setAlert(al,'Akun terkunci 15 menit (5x gagal).','danger');return;}
+  fails[u]={n:0};save(K.fails,fails);
+ }
+ const found=load(K.users).find(x=>x.username.toLowerCase()===u&&x.password===p);
+ if(!found){
+  const f=fails[u]||{n:0};f.n++;
+  if(f.n>=5)f.unt=new Date(Date.now()+15*60000).toISOString();
+  fails[u]=f;save(K.fails,fails);
+  setAlert(al,`Username/password salah. Tersisa: ${Math.max(0,5-f.n)} percobaan.`,'danger');
+  return;
+ }
+ const f2=loadObj(K.fails);f2[u]={n:0};save(K.fails,f2);
+ CU=found;localStorage.setItem(K.session,JSON.stringify(CU));
+ addAudit('Login','Login Berhasil','Login ke sistem');
+ startApp();
+}
+function doLogout(){
+ addAudit('Login','Logout','Keluar dari sistem');
+ localStorage.removeItem(K.session);CU=null;
+ document.getElementById('app').style.display='none';
+ document.getElementById('loginWrap').style.display='flex';
+ document.getElementById('lUser').value='';document.getElementById('lPass').value='';
+}
+function setAlert(el,msg,t){el.className='alert alert-'+t+' mb-3';el.textContent=msg;}
+function updateSystemClock(){
+ const dateEl=document.getElementById('clockDate');
+ const timeEl=document.getElementById('clockTime');
+ if(!dateEl||!timeEl)return;
+ const now=new Date();
+ dateEl.textContent=now.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+ timeEl.textContent=now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+function initSystemClock(){
+ updateSystemClock();
+ clearInterval(window.systemClockInterval);
+ window.systemClockInterval=setInterval(updateSystemClock,1000);
+}
+function startApp(){
+ document.getElementById('loginWrap').style.display='none';
+ document.getElementById('app').style.display='block';
+ document.getElementById('uBadge').textContent=CU.role;
+ document.getElementById('uName').textContent=CU.name;
+ ensureMasterDataExists();
+ initSystemClock();
+ applyRBAC();updateNotifBadge();initSidebarGestures();gotoPage('dashboard');
+}
+function applyRBAC(){
+ const r=CU.role,adm=r==='Admin RMIK'||r==='Super Admin',
+  coder=r==='Petugas Coding'||r==='Kepala Rekam Medis'||adm,
+  writer=r==='Dokter DPJP'||r==='Perawat'||adm;
+ document.querySelectorAll('.role-admin').forEach(e=>e.style.display=adm?'':'none');
+ document.querySelectorAll('.role-coder').forEach(e=>e.style.display=coder?'':'none');
+ document.querySelectorAll('.role-writer').forEach(e=>e.style.display=writer?'':'none');
+}
+// ===== NAVIGATION =====
+const CH={};
+function gotoPage(pg){
+ document.querySelectorAll('.pg').forEach(p=>p.classList.remove('show'));
+ const el=document.getElementById('pg-'+pg);if(el)el.classList.add('show');
+ document.querySelectorAll('.sl[data-pg]').forEach(l=>l.classList.toggle('active',l.dataset.pg===pg));
+ const T={dashboard:'Dashboard',mDokter:'Master Data – Dokter',mPerawat:'Master Data – Perawat',mRuang:'Ruang Rawat',mIcd10:'ICD-10',mIcd9:'ICD-9-CM',mObat:'Obat-obatan',regPasien:'Registrasi Pasien',daftarPasien:'Daftar Pasien',buatResume:'Form E-Resume',daftarResume:'Daftar Resume',codingIcd10:'Coding ICD-10',codingIcd9:'Coding ICD-9-CM',qcCoding:'Quality Control',laporan:'Laporan & Rekap',pemetaan:'Pemetaan Kasus',swot:'Analisis SWOT',abkkes:'ABK-Kes',akreditasi:'Akreditasi SNARS',notifikasi:'Notifikasi',auditTrail:'Audit Trail'};
+ document.getElementById('pgTitle').textContent=T[pg]||pg;
+ const F={dashboard:loadDash,mDokter:()=>rMaster('dokter'),mPerawat:()=>rMaster('perawat'),mRuang:()=>rMaster('ruang'),mIcd10:()=>rMaster('icd10'),mIcd9:()=>rMaster('icd9'),mObat:()=>rMaster('obat'),regPasien:prepReg,daftarPasien:renderPasien,buatResume:prepResume,daftarResume:renderResume,codingIcd10:rCIcd10,codingIcd9:rCIcd9,qcCoding:rQC,laporan:loadLap,pemetaan:renderPeta,swot:loadSwot,akreditasi:rSnars,notifikasi:()=>renderNotif('all'),auditTrail:renderAudit};
+ if(F[pg])F[pg]();
+}
+function toggleSub(id){document.getElementById(id).classList.toggle('open');}
+// ===== TOAST =====
+function toast(msg,type='success'){
+ const t=document.createElement('div');
+ t.className=`alert alert-${type} shadow-sm py-2 px-3 mb-0`;t.style.cssText='font-size:.84rem;border-radius:8px;animation:fadeIn .2s';
+ t.innerHTML=`<i class="bi bi-${type==='success'?'check-circle':type==='danger'?'x-circle':'info-circle'} me-2"></i>${msg}`;
+ document.getElementById('tw').appendChild(t);setTimeout(()=>t.remove(),3500);
+}
+</script>
+<script>
+// ===== MASTER DATA =====
+const MCFG={
+ dokter:{k:K.dokter,tb:'tbDokter',seed:()=>DOKTER,cols:(d,i)=>`<tr><td>${i+1}</td><td>${d.nama}</td><td>${d.spesialis}</td><td>${d.sip}</td><td>${d.telp}</td><td><span class="badge ${d.status==='Aktif'?'bg-success':'bg-secondary'}">${d.status}</span></td><td><button class="btn btn-sm btn-outline-danger py-0" onclick="delM('${K.dokter}',${d.id},'dokter')"><i class="bi bi-trash"></i></button></td></tr>`},
+ perawat:{k:K.perawat,tb:'tbPerawat',seed:()=>PERAWAT,cols:(d,i)=>`<tr><td>${i+1}</td><td>${d.nama}</td><td>${d.unit}</td><td>${d.telp}</td><td><button class="btn btn-sm btn-outline-danger py-0" onclick="delM('${K.perawat}',${d.id},'perawat')"><i class="bi bi-trash"></i></button></td></tr>`},
+ ruang:{k:K.ruang,tb:'tbRuang',seed:()=>RUANG,cols:(d,i)=>`<tr><td>${i+1}</td><td>${d.nama}</td><td>${d.kapasitas}</td><td><button class="btn btn-sm btn-outline-danger py-0" onclick="delM('${K.ruang}',${d.id},'ruang')"><i class="bi bi-trash"></i></button></td></tr>`},
+ icd10:{k:K.icd10,tb:'tbIcd10',seed:()=>ICD10,cols:(d)=>`<tr><td><strong class="text-primary">${d.kode}</strong></td><td>${d.deskripsi}</td><td><small class="text-muted">${d.chapter}</small></td><td><span class="badge ${d.status==='Aktif'?'bg-success':'bg-secondary'}">${d.status}</span></td><td><button class="btn btn-sm btn-outline-danger py-0" onclick="delM('${K.icd10}',${d.id},'icd10')"><i class="bi bi-trash"></i></button></td></tr>`},
+ icd9:{k:K.icd9,tb:'tbIcd9',seed:()=>ICD9,cols:(d)=>`<tr><td><strong class="text-success">${d.kode}</strong></td><td>${d.deskripsi}</td><td>${d.kategori}</td><td><span class="badge ${d.status==='Aktif'?'bg-success':'bg-secondary'}">${d.status}</span></td><td><button class="btn btn-sm btn-outline-danger py-0" onclick="delM('${K.icd9}',${d.id},'icd9')"><i class="bi bi-trash"></i></button></td></tr>`},
+ obat:{k:K.obat,tb:'tbObat',seed:()=>OBAT,cols:(d,i)=>`<tr><td>${i+1}</td><td>${d.nama}</td><td>${d.satuan}</td><td>${d.golongan}</td><td><button class="btn btn-sm btn-outline-danger py-0" onclick="delM('${K.obat}',${d.id},'obat')"><i class="bi bi-trash"></i></button></td></tr>`}
+};
+function rMaster(t){
+ const c=MCFG[t];if(!c)return;
+ const data=load(c.k);
+ const tb=document.getElementById(c.tb);if(!tb)return;
+ tb.querySelector('tbody').innerHTML=data.length?data.map(c.cols).join(''):'<tr><td colspan="8" class="text-center text-muted py-3">Belum ada data.</td></tr>';
+}
+function delM(key,id,type){
+ if(!confirm('Hapus data ini?'))return;
+ save(key,load(key).filter(d=>d.id!==id));rMaster(type);toast('Data berhasil dihapus','danger');
+ addAudit('Master Data','Hapus Data','ID '+id+' dari '+type);
+}
+function fTbl(tblId,q){
+ document.querySelectorAll('#'+tblId+' tbody tr').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none';});
+}
+function showMModal(type){
+ const cfg={
+  dokter:{title:'Tambah Dokter',fields:`<div class="mb-2"><label class="form-label small">Nama Dokter</label><input class="form-control form-control-sm" id="mf_nama"></div><div class="mb-2"><label class="form-label small">Spesialisasi</label><input class="form-control form-control-sm" id="mf_spe"></div><div class="mb-2"><label class="form-label small">No. SIP</label><input class="form-control form-control-sm" id="mf_sip"></div><div class="mb-2"><label class="form-label small">Telepon</label><input class="form-control form-control-sm" id="mf_telp"></div>`,
+   save:()=>{const d=load(K.dokter);const id=(d.length?Math.max(...d.map(x=>x.id)):0)+1;d.push({id,nama:v('mf_nama'),spesialis:v('mf_spe'),sip:v('mf_sip'),telp:v('mf_telp'),status:'Aktif'});save(K.dokter,d);rMaster('dokter');}},
+  perawat:{title:'Tambah Perawat',fields:`<div class="mb-2"><label class="form-label small">Nama</label><input class="form-control form-control-sm" id="mf_nama"></div><div class="mb-2"><label class="form-label small">Unit</label><input class="form-control form-control-sm" id="mf_unit"></div><div class="mb-2"><label class="form-label small">Telepon</label><input class="form-control form-control-sm" id="mf_telp"></div>`,
+   save:()=>{const d=load(K.perawat);const id=(d.length?Math.max(...d.map(x=>x.id)):0)+1;d.push({id,nama:v('mf_nama'),unit:v('mf_unit'),telp:v('mf_telp')});save(K.perawat,d);rMaster('perawat');}},
+  ruang:{title:'Tambah Ruang Rawat',fields:`<div class="mb-2"><label class="form-label small">Nama Ruang</label><input class="form-control form-control-sm" id="mf_nama"></div><div class="mb-2"><label class="form-label small">Kapasitas</label><input type="number" class="form-control form-control-sm" id="mf_kap"></div>`,
+   save:()=>{const d=load(K.ruang);const id=(d.length?Math.max(...d.map(x=>x.id)):0)+1;d.push({id,nama:v('mf_nama'),kapasitas:+v('mf_kap')||0});save(K.ruang,d);rMaster('ruang');}},
+  icd10:{title:'Tambah Kode ICD-10',fields:`<div class="mb-2"><label class="form-label small">Kode ICD-10</label><input class="form-control form-control-sm" id="mf_kode"></div><div class="mb-2"><label class="form-label small">Deskripsi</label><input class="form-control form-control-sm" id="mf_desk"></div><div class="mb-2"><label class="form-label small">Chapter</label><input class="form-control form-control-sm" id="mf_chap"></div>`,
+   save:()=>{const d=load(K.icd10);const id=(d.length?Math.max(...d.map(x=>x.id)):0)+1;d.push({id,kode:v('mf_kode'),deskripsi:v('mf_desk'),chapter:v('mf_chap'),status:'Aktif'});save(K.icd10,d);rMaster('icd10');}},
+  icd9:{title:'Tambah Kode ICD-9-CM',fields:`<div class="mb-2"><label class="form-label small">Kode ICD-9-CM</label><input class="form-control form-control-sm" id="mf_kode"></div><div class="mb-2"><label class="form-label small">Deskripsi</label><input class="form-control form-control-sm" id="mf_desk"></div><div class="mb-2"><label class="form-label small">Kategori</label><input class="form-control form-control-sm" id="mf_kat"></div>`,
+   save:()=>{const d=load(K.icd9);const id=(d.length?Math.max(...d.map(x=>x.id)):0)+1;d.push({id,kode:v('mf_kode'),deskripsi:v('mf_desk'),kategori:v('mf_kat'),status:'Aktif'});save(K.icd9,d);rMaster('icd9');}},
+  obat:{title:'Tambah Obat',fields:`<div class="mb-2"><label class="form-label small">Nama Obat</label><input class="form-control form-control-sm" id="mf_nama"></div><div class="mb-2"><label class="form-label small">Satuan</label><input class="form-control form-control-sm" id="mf_sat"></div><div class="mb-2"><label class="form-label small">Golongan</label><input class="form-control form-control-sm" id="mf_gol"></div>`,
+   save:()=>{const d=load(K.obat);const id=(d.length?Math.max(...d.map(x=>x.id)):0)+1;d.push({id,nama:v('mf_nama'),satuan:v('mf_sat'),golongan:v('mf_gol')});save(K.obat,d);rMaster('obat');}}
+ };
+ const c=cfg[type];if(!c)return;
+ document.getElementById('modalArea').innerHTML=`<div class="modal fade" id="mModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h6 class="modal-title">${c.title}</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body">${c.fields}</div><div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button class="btn btn-primary btn-sm" onclick="saveMModal('${type}')">Simpan</button></div></div></div></div>`;
+ new bootstrap.Modal(document.getElementById('mModal')).show();
+ window._saveMFn=c.save;
+}
+function saveMModal(t){
+ window._saveMFn();
+ bootstrap.Modal.getInstance(document.getElementById('mModal')).hide();
+ toast('Data berhasil ditambahkan','success');addAudit('Master Data','Tambah Data',t);
+}
+function v(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+</script>
+<script>
+// ===== PASIEN =====
+function sanitizeRm(value){
+ return String(value||'').replace(/\D/g,'').slice(0,6);
+}
+function prepReg(){
+ const pas=load(K.pasien),nextId=(pas.length?Math.max(...pas.map(p=>p.id)):0)+1;
+ const rm=String(nextId).padStart(6,'0');
+ document.getElementById('rRM').value=rm;
+ const rSel=document.getElementById('rRuang');rSel.innerHTML='<option value="">-- Pilih --</option>';
+ load(K.ruang).forEach(r=>rSel.innerHTML+=`<option>${r.nama}</option>`);
+ const dSel=document.getElementById('rDpjp');dSel.innerHTML='<option value="">-- Pilih --</option>';
+ load(K.dokter).forEach(d=>dSel.innerHTML+=`<option>${d.nama}</option>`);
+ ['rNik','rNama','rTglLahir','rUmur','rAlamat','rTelp','rSep','rTglKeluar'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+ document.getElementById('rJk').value='';document.getElementById('rPenjamin').value='';document.getElementById('rStatus').value='Rawat Inap';document.getElementById('sepRow').style.display='none';
+}
+function hUmurR(){
+ const t=document.getElementById('rTglLahir').value;if(!t)return;
+ document.getElementById('rUmur').value=Math.floor((new Date()-new Date(t))/(365.25*24*3600*1000))+' tahun';
+}
+function toggleSEP(){document.getElementById('sepRow').style.display=document.getElementById('rPenjamin').value==='BPJS Kesehatan'?'':'none';}
+function savePasien(){
+ const nama=v('rNama'),jk=document.getElementById('rJk').value,penjamin=document.getElementById('rPenjamin').value,ruang=document.getElementById('rRuang').value,dpjp=document.getElementById('rDpjp').value,tglMasuk=v('rTglMasuk');
+ if(!nama||!jk||!penjamin||!ruang||!dpjp||!tglMasuk){toast('Lengkapi field wajib (*)','warning');return;}
+ const rm=sanitizeRm(document.getElementById('rRM').value);
+ if(!rm){toast('Nomor RM gagal dibuat','warning');return;}
+ const pas=load(K.pasien),id=(pas.length?Math.max(...pas.map(p=>p.id)):0)+1;
+ const tglLahir=v('rTglLahir'),umur=tglLahir?Math.floor((new Date()-new Date(tglLahir))/(365.25*24*3600*1000)):0;
+ pas.push({id,rm,nik:v('rNik'),nama,jk,tglLahir,umur,alamat:v('rAlamat'),telp:v('rTelp'),penjamin,sep:v('rSep'),ruang,kelas:document.getElementById('rKelas').value,dpjp,tglMasuk,tglKeluar:v('rTglKeluar'),status:document.getElementById('rStatus').value});
+ save(K.pasien,pas);addAudit('Pasien','Tambah Pasien',`${rm} ${nama}`);
+ toast(`Pasien ${nama} berhasil didaftarkan`,'success');gotoPage('daftarPasien');
+}
+function escapeCsvValue(value){
+ return '"' + String(value ?? '').replace(/"/g,'""') + '"';
+}
+function escapeXmlValue(value){
+ return String(value ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+}
+function exportPasienCsv(){
+ const data=load(K.pasien);
+ if(!data.length){toast('Belum ada data pasien','warning');return;}
+ const headers=['id','rm','nik','nama','jk','tglLahir','umur','alamat','telp','penjamin','sep','ruang','kelas','dpjp','tglMasuk','tglKeluar','status'];
+ const csv=[headers.join(','),...data.map(p=>headers.map(h=>escapeCsvValue(p[h] ?? '')).join(','))].join('\n');
+ const a=document.createElement('a');
+ a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+ a.download='daftar_pasien_'+new Date().toISOString().split('T')[0]+'.csv';
+ a.click();
+ toast('Data pasien berhasil diekspor ke CSV','success');
+}
+function exportPasienExcel(){
+ const data=load(K.pasien);
+ if(!data.length){toast('Belum ada data pasien','warning');return;}
+ const headers=['id','rm','nik','nama','jk','tglLahir','umur','alamat','telp','penjamin','sep','ruang','kelas','dpjp','tglMasuk','tglKeluar','status'];
+ const rows=data.map(p=>`<Row>${headers.map(h=>`<Cell><Data ss:Type="String">${escapeXmlValue(p[h] ?? '')}</Data></Cell>`).join('')}</Row>`).join('');
+ const xml=`<?xml version="1.0" encoding="UTF-8"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <Worksheet ss:Name="Daftar Pasien">
+  <Table>
+   <Row>${headers.map(h=>`<Cell><Data ss:Type="String">${escapeXmlValue(h)}</Data></Cell>`).join('')}</Row>
+   ${rows}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+ const blob=new Blob([xml],{type:'application/vnd.ms-excel;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='daftar_pasien_'+new Date().toISOString().split('T')[0]+'.xls';
+ a.click();
+ URL.revokeObjectURL(url);
+ toast('Data pasien berhasil diekspor ke Excel','success');
+}
+function renderPasien(){
+ const q=(document.getElementById('sPasien')?.value||'').toLowerCase();
+ const data=load(K.pasien).filter(p=>p.rm.toLowerCase().includes(q)||p.nama.toLowerCase().includes(q));
+ const tb=document.getElementById('tbPasien');if(!tb)return;
+ tb.innerHTML=data.map(p=>`<tr><td><strong class="text-primary">${p.rm}</strong></td><td>${p.nama}</td><td>${p.jk}</td><td>${p.tglLahir||'—'}</td><td>${p.umur||0} thn</td><td><span class="badge bg-info text-dark">${p.penjamin}</span></td><td>${p.ruang}</td><td><small>${p.dpjp}</small></td><td><span class="badge bg-success">${p.status}</span></td><td><button class="btn btn-sm btn-success py-0 me-1" onclick="buatResumeUntuk(${p.id})" title="Buat Resume"><i class="bi bi-file-earmark-plus"></i></button><button class="btn btn-sm btn-outline-danger py-0" onclick="deletePasien(${p.id})" title="Hapus Pasien"><i class="bi bi-trash"></i></button></td></tr>`).join('')||'<tr><td colspan="10" class="text-center text-muted py-3">Belum ada data.</td></tr>';
+}
+
+function deletePasien(id){
+ if(!confirm('Hapus pasien ini dari daftar?'))return;
+ const pas=load(K.pasien),idx=pas.findIndex(p=>p.id===id);if(idx<0)return;
+ const removed=pas.splice(idx,1)[0];
+ save(K.pasien,pas);
+ addAudit('Pasien','Hapus Pasien',`${removed.rm} — ${removed.nama}`);
+ toast(`Pasien ${removed.nama} berhasil dihapus`,'success');
+ renderPasien();
+}
+
+function buatResumeUntuk(id){gotoPage('buatResume');setTimeout(()=>{document.getElementById('rePasien').value=id;autoFill(id);},150);}
+</script>
+<script>
+// ===== RESUME FORM =====
+let sigDraw=false,sigCtx=null,sigDone=false,sigImageData=null;
+function prepResume(){
+ EDIT_RES_ID = null;
+ // Ensure cache is populated
+ if(!CACHE_ICD10 || CACHE_ICD10.length === 0){
+  CACHE_ICD10 = load(K.icd10) || ICD10;
+  console.log('Cache populated in prepResume:', CACHE_ICD10.length);
+ }
+ const pSel=document.getElementById('rePasien');
+ pSel.innerHTML='<option value="">-- Pilih Pasien --</option>';
+ load(K.pasien).forEach(p=>pSel.innerHTML+=`<option value="${p.id}">${p.rm} — ${p.nama}</option>`);
+ const dSel=document.getElementById('reDpjp');
+ dSel.innerHTML='<option value="">-- Pilih DPJP --</option>';
+ load(K.dokter).forEach(d=>dSel.innerHTML+=`<option>${d.nama}</option>`);
+ if(!document.getElementById('dSekWrap').children.length)addDiagSek();
+ if(!document.getElementById('procWrap').children.length)addProc();
+ // sinkronisasi: ketika user mengetik nama diagnosis, coba cari ICD10 dan isi kolom ICD otomatis
+ const diagInp = document.getElementById('reDiagUtama');
+ if(diagInp){
+   diagInp.oninput = function(){
+     const q = (this.value||'').trim().toLowerCase();
+     if(!q){ sv('reIcd10',''); calcProg(); return; }
+     const icd = CACHE_ICD10 || load(K.icd10) || [];
+     const found = icd.find(x => (x.deskripsi||'').toLowerCase().includes(q) || (x.kode||'').toLowerCase().includes(q));
+     if(found) sv('reIcd10', found.kode + ' - ' + found.deskripsi);
+     calcProg();
+   };
+ }
+ initSig();calcProg();
+}
+function diagSekOnNameInput(nameId, icdId){
+ const q=(document.getElementById(nameId)?.value||'').trim().toLowerCase();
+ if(!q){ sv(icdId,''); calcProg(); return; }
+ // Refresh cache if empty
+ if(!CACHE_ICD10 || CACHE_ICD10.length === 0){
+  CACHE_ICD10 = load(K.icd10) || ICD10;
+ }
+ const icd = CACHE_ICD10 || [];
+ const found = icd.find(x => (x.deskripsi||'').toLowerCase().includes(q) || (x.kode||'').toLowerCase().includes(q));
+ if(found) sv(icdId, found.kode + ' - ' + found.deskripsi);
+ calcProg();
+}
+function autoFill(id){
+ const p=load(K.pasien).find(x=>x.id==id);if(!p)return;
+ sv('reRM',p.rm);sv('reNama',p.nama);sv('reUmur',p.umur+' tahun');sv('reJk',p.jk);
+ sv('rePenjamin',p.penjamin);sv('reSep',p.sep||'');sv('reTglMasuk',p.tglMasuk);
+ sv('reTglKeluar',p.tglKeluar);sv('reRuang',p.ruang);
+ document.getElementById('reDpjp').value=p.dpjp;calcLama();calcProg();
+}
+function sv(id,val){const e=document.getElementById(id);if(e)e.value=val;}
+function gv(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+function calcLama(){
+ const m=gv('reTglMasuk'),k=gv('reTglKeluar');
+ if(m&&k){const d=Math.ceil((new Date(k)-new Date(m))/(86400000));sv('reLama',d>=0?d+' hari':'—');}
+}
+function toggleRujukan(){document.getElementById('rujRow').style.display=gv('reKondisi')==='Dirujuk'?'':'none';}
+function calcProg(){
+ const flds=[gv('rePasien'),gv('reDpjp'),gv('reAnamnesis'),gv('reDiagUtama'),gv('reIcd10'),gv('reTerapi'),gv('reInstruksi'),gv('reKondisi'),gv('reTglMasuk'),gv('reTglKeluar')];
+ const pct=Math.round(flds.filter(f=>f&&f!=='-- Pilih --'&&f!=='-- Pilih DPJP --').length/flds.length*100);
+ const bar=document.getElementById('progBar');if(!bar)return pct;
+ bar.style.width=pct+'%';bar.textContent=pct+'%';
+ bar.className='progress-bar fw-bold '+(pct>=80?'bg-success':pct>=50?'bg-warning':'bg-danger');
+ return pct;
+}
+function addDiagSek(){
+ const c=document.getElementById('dSekWrap'),i=c.children.length,div=document.createElement('div');
+ div.className='dr';
+ const nameId=`dsName${i}`, icdId=`dsIcd${i}`, dropId=`dds${i}`;
+ div.innerHTML=`<div class="flex-grow-1"><input class="form-control form-control-sm" id="${nameId}" placeholder="Nama diagnosis sekunder…" oninput="diagSekOnNameInput('${nameId}','${icdId}')"></div><div class="position-relative" style="min-width:200px"><input class="form-control form-control-sm" id="${icdId}" placeholder="Cari ICD-10…" autocomplete="off" oninput="sIcd(this,'${dropId}',CACHE_ICD10)"><div class="icdd" id="${dropId}" style="display:none"></div></div><button type="button" class="btn btn-sm btn-outline-danger py-0" onclick="this.parentElement.remove()"><i class="bi bi-x"></i></button>`;
+ c.appendChild(div);
+}
+function addProc(){
+ const c=document.getElementById('procWrap'),i=c.children.length,div=document.createElement('div');
+ div.className='pr';
+ const nameId=`prName${i}`, icdId=`prIcd${i}`, dropId=`ddp${i}`;
+ div.innerHTML=`<div class="flex-grow-1"><input class="form-control form-control-sm" id="${nameId}" placeholder="Nama prosedur/tindakan…" oninput="procOnNameInput('${nameId}','${icdId}')"></div><div class="position-relative" style="min-width:220px"><input class="form-control form-control-sm" id="${icdId}" placeholder="Masukkan kode ICD-9-CM (contoh: 47.09)" autocomplete="off" oninput="sIcd(this,'${dropId}',CACHE_ICD9)"><div class="icdd" id="${dropId}" style="display:none"></div></div><button type="button" class="btn btn-sm btn-outline-danger py-0" onclick="this.parentElement.remove()"><i class="bi bi-x"></i></button>`;
+ c.appendChild(div);
+}
+function procOnNameInput(nameId, icdId){
+ const q=(document.getElementById(nameId)?.value||'').trim().toLowerCase();
+ if(!q){ sv(icdId,''); calcProg(); return; }
+ const icd = load(K.icd9) || [];
+ const found = icd.find(x => (x.deskripsi||'').toLowerCase().includes(q) || (x.kode||'').toLowerCase().includes(q));
+ if(found) sv(icdId, found.kode + ' - ' + found.deskripsi);
+ calcProg();
+}
+function selIcd(el,kode,desc,dropId){
+ const input = el.closest('.position-relative').querySelector('input');
+ if(!input) return;
+ input.value = kode+' - '+desc;
+ const dd=document.getElementById(dropId); if(dd) dd.style.display='none';
+ try{
+   if(input.id==='reIcd10'){
+     const diagEl=document.getElementById('reDiagUtama');
+     if(diagEl) diagEl.value = desc;
+   } else if(input.id.startsWith('dsIcd')){
+     const idx=input.id.replace('dsIcd','');
+     const nameEl=document.getElementById('dsName'+idx);
+     if(nameEl) nameEl.value = desc;
+   } else if(input.id.startsWith('prIcd')){
+     const idx=input.id.replace('prIcd','');
+     const nameEl=document.getElementById('prName'+idx);
+     if(nameEl) nameEl.value = desc;
+   }
+ }catch(e){}
+ calcProg();
+}
+function parseIcdCode(value){
+ const text=(value||'').trim();
+ if(!text)return '';
+ const m=text.match(/^([A-Za-z0-9.\-]+)\s*(?:-|—|–)\s*/);
+ return m?m[1]:text;
+}
+function sIcd(inp,dropId,data){
+ const q=inp.value.toLowerCase().trim(),drop=document.getElementById(dropId);if(!drop)return;
+ if(!q){drop.style.display='none';return;}
+ 
+ // Auto-refresh cache if empty
+ let dataToUse = data;
+ if(!dataToUse || !Array.isArray(dataToUse) || dataToUse.length === 0){
+  console.warn('Cache empty, attempting to reload from localStorage');
+  // Determine which cache to reload based on dropId or field name
+  if(dropId.includes('dd10') || inp.id.includes('Icd10') || inp.id.includes('icd10')){
+   CACHE_ICD10 = load(K.icd10) || ICD10;
+   dataToUse = CACHE_ICD10;
+  } else if(dropId.includes('Icd9') || inp.id.includes('icd9')){
+   CACHE_ICD9 = load(K.icd9) || ICD9;
+   dataToUse = CACHE_ICD9;
+  } else {
+   drop.style.display='none';
+   return;
+  }
+  console.log('Cache reloaded:', {dropId, dataCount: dataToUse.length});
+ }
+ 
+ if(!dataToUse || !Array.isArray(dataToUse) || dataToUse.length === 0){
+  console.warn('ICD data still empty or invalid:', {dropId, dataLength: dataToUse?.length});
+  drop.style.display='none';
+  return;
+ }
+ 
+ console.log('sIcd search:', {query: q, dataCount: dataToUse.length});
+ const r=dataToUse.filter(x=>{
+  const kode=(x.kode||'').toLowerCase().trim();
+  const deskripsi=(x.deskripsi||'').toLowerCase().trim();
+  // Priority 1: Exact code match or code starts with query
+  if(kode === q || kode.startsWith(q)) return true;
+  // Priority 2: Code contains query
+  if(kode.includes(q)) return true;
+  // Priority 3: Description contains query
+  if(deskripsi.includes(q)) return true;
+  return false;
+ }).slice(0,10);
+ console.log('sIcd results:', {resultCount: r.length, firstResult: r[0]});
+ if(!r.length){drop.style.display='none';return;}
+ drop.innerHTML=r.map(x=>`<div class="icdi" onclick="selIcd(this,'${x.kode.replace(/'/g,"\\'")}','${x.deskripsi.replace(/'/g,"\\'").replace(/"/g,'&quot;')}','${dropId}')"><strong>${x.kode}</strong> — ${x.deskripsi}</div>`).join('');
+ drop.style.display='block';
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.position-relative'))document.querySelectorAll('.icdd').forEach(d=>d.style.display='none');});
+function initSig(){
+ const c=document.getElementById('sigCanvas');if(!c)return;
+ sigCtx=c.getContext('2d');sigCtx.strokeStyle='#0d6efd';sigCtx.lineWidth=2;sigCtx.lineCap='round';sigDone=false;sigImageData=null;
+ const on=(e)=>{sigDraw=true;sigCtx.beginPath();const r=c.getBoundingClientRect(),cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;sigCtx.moveTo(cx-r.left,cy-r.top);};
+ const mv=(e)=>{if(!sigDraw)return;const r=c.getBoundingClientRect(),cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;sigCtx.lineTo(cx-r.left,cy-r.top);sigCtx.stroke();};
+ const off=()=>sigDraw=false;
+ c.onmousedown=on;c.onmousemove=mv;c.onmouseup=off;c.onmouseleave=off;
+ c.ontouchstart=(e)=>{e.preventDefault();on(e);};c.ontouchmove=(e)=>{e.preventDefault();mv(e);};c.ontouchend=off;
+}
+function clearSig(){if(sigCtx){const c=document.getElementById('sigCanvas');sigCtx.clearRect(0,0,c.width,c.height);}sigDone=false;sigImageData=null;sv('ttdSt','Belum TTD');document.getElementById('ttdSt').className='badge bg-secondary';document.getElementById('ttdTs').textContent='—';document.getElementById('ttdDr').textContent='—';}
+function confirmSig(){
+ const c=document.getElementById('sigCanvas');
+ if(!c)return;
+ const px=sigCtx.getImageData(0,0,c.width,c.height).data;
+ if(!px.some(v=>v!==0&&v!==255)){toast('Harap buat tanda tangan terlebih dahulu','warning');return;}
+ sigDone=true;sigImageData=c.toDataURL('image/png');
+ const ts=new Date().toLocaleString('id-ID'),dr=gv('reDpjp')||CU?.name||'—';
+ document.getElementById('ttdSt').className='badge bg-success';document.getElementById('ttdSt').textContent='Sudah TTD ✓';
+ document.getElementById('ttdTs').textContent=ts;document.getElementById('ttdDr').textContent=dr;
+ toast('Tanda tangan berhasil dikonfirmasi','success');
+}
+</script>
+<script>
+function resetResForm(){
+ if(!confirm('Reset form resume?'))return;
+ ['rePasien','reDpjp','reKonsulen','reAnamnesis','reTd','reNadi','reSuhu','reRr','reLab','rePenunjang','reDiagMasuk','reDiagUtama','reIcd10','reTerapi','reInstruksi','reKontrol','reKondisi','reRujukan'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+ ['reRM','reNama','reUmur','reJk','rePenjamin','reSep','reTglMasuk','reTglKeluar','reLama','reRuang'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+ document.getElementById('dSekWrap').innerHTML='';document.getElementById('procWrap').innerHTML='';
+ addDiagSek();addProc();clearSig();calcProg();document.getElementById('rAlert').innerHTML='';
+}
+function renderResume(){
+ const q=(document.getElementById('sResume')?.value||'').toLowerCase();
+ const fs=(document.getElementById('fResSt')?.value||'');
+ const data=load(K.resume).filter(r=>(r.rm.toLowerCase().includes(q)||r.nama.toLowerCase().includes(q))&&(!fs||r.status===fs));
+ const tb=document.getElementById('tbResume');if(!tb)return;
+ const sb={Draft:'b-draft',Review:'b-review','Menunggu Coding':'b-coding','Sudah Coding':'b-coding',QC:'b-qc',Final:'b-final'};
+ tb.innerHTML=data.map(r=>`<tr>
+  <td><strong>${r.noResume}</strong></td><td>${r.rm}</td><td>${r.nama}</td><td>${r.tglMasuk||'—'}</td>
+  <td><small>${r.dpjp}</small></td><td><small>${r.diagUtama||'—'}</small></td>
+  <td><span class="badge ${sb[r.status]||'bg-secondary'}">${r.status}</span></td>
+  <td><div class="d-flex align-items-center gap-1"><div class="progress flex-grow-1" style="height:10px"><div class="progress-bar bg-success" style="width:${r.completeness||0}%"></div></div><small>${r.completeness||0}%</small></div></td>
+  <td>
+   <button class="btn btn-sm btn-outline-info py-0 me-1" onclick="viewRes(${r.id})" title="Lihat"><i class="bi bi-eye"></i></button>
+   <button class="btn btn-sm btn-outline-primary py-0 me-1" onclick="cetakResById(${r.id})" title="Cetak"><i class="bi bi-printer"></i></button>
+   ${!r.ttd?`<button class="btn btn-sm btn-outline-success py-0 me-1" onclick="qSign(${r.id})" title="TTD"><i class="bi bi-pen"></i></button>`:''}
+   <button class="btn btn-sm btn-outline-danger py-0" onclick="deleteResume(${r.id})" title="Hapus"><i class="bi bi-trash"></i></button>
+  <button class="btn btn-sm btn-outline-warning py-0" onclick="editResume(${r.id})" title="Edit"><i class="bi bi-pencil"></i></button>
+  </td></tr>`).join('')||'<tr><td colspan="9" class="text-center text-muted py-3">Belum ada resume.</td></tr>';
+}
+function deleteResume(id){
+ if(!confirm('Hapus resume ini dari daftar?'))return;
+ const res=load(K.resume),i=res.findIndex(r=>r.id===id);if(i<0)return;
+ const removed=res.splice(i,1)[0];
+ save(K.resume,res);
+ addAudit('Resume','Hapus Resume',`${removed.noResume} — ${removed.nama||''}`);
+ toast(`Resume ${removed.noResume} dihapus`,'success');
+ renderResume();
+}
+function editResume(id){
+ const r=load(K.resume).find(x=>x.id===id);if(!r){toast('Resume tidak ditemukan','danger');return;}
+ gotoPage('buatResume');
+ setTimeout(()=>{
+  EDIT_RES_ID = id;
+  document.getElementById('rePasien').value = r.pasienId;
+  autoFill(r.pasienId);
+  sv('reTglMasuk', r.tglMasuk||''); sv('reTglKeluar', r.tglKeluar||'');
+  sv('reAnamnesis', r.anamnesis||''); sv('reTd', r.td||''); sv('reNadi', r.nadi||''); sv('reSuhu', r.suhu||''); sv('reRr', r.rr||'');
+  sv('reLab', r.lab||''); sv('rePenunjang', r.penunjang||''); sv('reDiagMasuk', r.diagMasuk||'');
+  sv('reDiagUtama', r.diagUtama||''); 
+  const icdRec=r.icd10Utama?load(K.icd10).find(i=>i.kode===r.icd10Utama):null;
+  sv('reIcd10', r.icd10Utama?(r.icd10Utama+(icdRec?' - '+icdRec.deskripsi:'')):'');
+  // populate diagSekunder
+  const dWrap=document.getElementById('dSekWrap');dWrap.innerHTML='';(r.diagSekunder||[]).forEach(ds=>{addDiagSek(); const last=dWrap.lastElementChild; if(last){ const ins=last.querySelectorAll('input'); ins[0].value=ds.nama||''; ins[1].value=ds.icd10? (ds.icd10 + (load(K.icd10).find(i=>i.kode===ds.icd10)?' - '+(load(K.icd10).find(i=>i.kode===ds.icd10).deskripsi):'') ) : ''; }});
+  // populate prosedur
+  const pWrap=document.getElementById('procWrap');pWrap.innerHTML='';(r.prosedur||[]).forEach(pr=>{addProc(); const last=pWrap.lastElementChild; if(last){ const ins=last.querySelectorAll('input'); ins[0].value=pr.nama||''; ins[1].value=pr.icd9||''; }});
+  // signature
+  if(r.ttdImage){
+    sigImageData = r.ttdImage; sigDone = !!r.ttd;
+    const img=new Image(); img.onload=()=>{ const c=document.getElementById('sigCanvas'); if(!sigCtx) initSig(); sigCtx.clearRect(0,0,c.width,c.height); sigCtx.drawImage(img,0,0,c.width,c.height); document.getElementById('ttdSt').className='badge bg-success'; document.getElementById('ttdSt').textContent='Sudah TTD ✓'; document.getElementById('ttdTs').textContent=r.ttdTimestamp||''; document.getElementById('ttdDr').textContent=r.dpjp||CU?.name||'—'; };
+    img.src = r.ttdImage;
+  } else {
+    clearSig();
+  }
+  calcLama();calcProg();
+ },150);
+}
+// ...existing code...
+function viewRes(id){
+ const r=load(K.resume).find(x=>x.id===id);if(!r)return;
+ const sek=(r.diagSekunder||[]).map(d=>d.nama+(d.icd10?' ['+d.icd10+']':'')).join(', ')||'—';
+ const prc=(r.prosedur||[]).map(d=>d.nama+(d.icd9?' ['+d.icd9+']':'')).join(', ')||'—';
+ alert(`RESUME MEDIS — ${r.noResume}\n\nPasien: ${r.nama} (${r.rm})\nRuang: ${r.ruang} | DPJP: ${r.dpjp}\nPeriode: ${r.tglMasuk} s/d ${r.tglKeluar} (${r.lama} hari)\n\nDiagnosis Utama: ${r.diagUtama||'—'} [${r.icd10Utama||'—'}]\nDiagnosis Sekunder: ${sek}\nProsedur: ${prc}\n\nKondisi Pulang: ${r.kondisi||'—'}\nStatus: ${r.status}\nTTD: ${r.ttd?'✓ '+r.ttdTimestamp:'Belum'}\nQC: ${r.qcStatus||'—'}`);
+}
+function qSign(id){
+ if(!confirm('Konfirmasi tanda tangan digital untuk resume ini?'))return;
+ const res=load(K.resume),i=res.findIndex(r=>r.id===id);if(i<0)return;
+ res[i].ttd=true;res[i].ttdTimestamp=new Date().toLocaleString('id-ID');save(K.resume,res);
+ addAudit('Resume','Tanda Tangan Digital','TTD '+res[i].noResume);toast('TTD berhasil','success');renderResume();
+}
+function cetakDraft(){
+ const pid=gv('rePasien');if(!pid){toast('Pilih pasien dahulu','warning');return;}
+ const p=load(K.pasien).find(x=>x.id==pid)||{};
+ const sek=Array.from(document.querySelectorAll('#dSekWrap .dr')).map(row=>{const ins=row.querySelectorAll('input');return ins[0]?.value?(ins[0].value+(ins[1]?.value?' ['+ins[1].value+']':'')):null;}).filter(Boolean);
+ const prc=Array.from(document.querySelectorAll('#procWrap .pr')).map(row=>{const ins=row.querySelectorAll('input');return ins[0]?.value?(ins[0].value+(ins[1]?.value?' ['+ins[1].value+']':'')):null;}).filter(Boolean);
+ printHTML({noResume:'DRAFT',rm:gv('reRM'),nama:gv('reNama'),jk:gv('reJk')||p.jk||'',penjamin:gv('rePenjamin')||p.penjamin||'',ruang:gv('reRuang'),kelas:p.kelas||'',tglLahir:p.tglLahir||'',tglMasuk:gv('reTglMasuk'),tglKeluar:gv('reTglKeluar'),lama:gv('reLama'),dpjp:gv('reDpjp'),konsulen:gv('reKonsulen'),anamnesis:gv('reAnamnesis'),td:gv('reTd'),nadi:gv('reNadi'),suhu:gv('reSuhu'),rr:gv('reRr'),lab:gv('reLab'),penunjang:gv('rePenunjang'),diagMasuk:gv('reDiagMasuk'),diagUtama:gv('reDiagUtama'),icd10Utama:gv('reIcd10'),sek,prc,terapi:gv('reTerapi'),instruksi:gv('reInstruksi'),kondisi:gv('reKondisi'),ttd:document.getElementById('ttdSt')?.textContent?.includes('Sudah'),ttdImage:sigImageData||'',ttdTs:document.getElementById('ttdTs').textContent||'Belum TTD'});
+}
+function cetakResById(id){
+ const r=load(K.resume).find(x=>x.id===id);if(!r)return;
+ const p=load(K.pasien).find(x=>x.id===r.pasienId)||{};
+ printHTML({noResume:r.noResume,rm:r.rm,nama:r.nama,jk:p.jk||'',penjamin:p.penjamin||'',ruang:r.ruang||'',kelas:r.kelas||p.kelas||'',tglLahir:p.tglLahir||'',tglMasuk:r.tglMasuk,tglKeluar:r.tglKeluar,lama:r.lama+' hari',dpjp:r.dpjp,konsulen:r.konsulen||'',anamnesis:r.anamnesis||'',td:r.td,nadi:r.nadi,suhu:r.suhu,rr:r.rr,lab:r.lab||'',penunjang:r.penunjang||'',diagMasuk:r.diagMasuk||'',diagUtama:r.diagUtama||'',icd10Utama:r.icd10Utama||'',sek:(r.diagSekunder||[]).map(d=>d.nama+(d.icd10?' ['+d.icd10+']':'')),prc:(r.prosedur||[]).map(d=>d.nama+(d.icd9?' ['+d.icd9+']':'')),terapi:r.terapi||'',instruksi:r.instruksi||'',kondisi:r.kondisi||'',ttd:r.ttd,ttdImage:r.ttdImage||'',ttdTs:r.ttdTimestamp||'Belum TTD'});
+}
+function printHTML(d){
+ const sek=(d.sek||[]).slice(0,3);
+ const prc=(d.prc||[]).slice(0,2);
+ const jk=d.jk==='Perempuan'?'L [ ]  P [x]':'L [x]  P [ ]';
+ const rawatBersama=d.konsulen?`Ya / ${d.konsulen}`:'Tidak';
+ const sekRows=[0,1,2].map(i=>{const item=sek[i]||'—';const code=(item.match(/\[(.*?)\]$/)||[])[1]||'—';return `<tr>${i===0?'<th rowspan="3" style="width:16%">Diagnosa Sekunder</th>':''}<td style="width:44%">${item}</td><th style="width:12%">Kode ICD</th><td style="width:28%">${code}</td></tr>`;}).join('');
+ const signed=!!d.ttd;
+ const ttdText=signed?d.ttdTs:'—';
+ const ttdStatus=signed?'Sudah TTD':'Belum TTD';
+ const sigImg=d.ttdImage?`<img src="${d.ttdImage}" style="max-width:240px;max-height:80px;display:block;margin:0 auto;">`:'';
+ const html=`<!DOCTYPE html><html><head><title>Resume ${d.noResume}</title><style>body{font-family:Arial,sans-serif;font-size:10pt;margin:18px}table{width:100%;border-collapse:collapse;margin-bottom:8px}td,th{border:1px solid #000;padding:6px;vertical-align:top}th{background:#f2f2f2;text-align:left} .sig{height:80px;border-bottom:1px solid #000;width:240px;margin:10px auto;display:flex;align-items:center;justify-content:center;} .section{font-weight:700;background:#f2f2f2} .hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px} .hdr-left{font-size:12pt;font-weight:700} .hdr-sub{font-size:9pt;margin-top:4px} .small{font-size:9pt}</style></head><body>
+ <div class="hdr"><div><div class="hdr-left">RESUME MEDIS</div><div class="hdr-sub">Ringkasan Medis Pasien</div></div><div style="text-align:right;font-size:9pt">No. Resume: <strong>${d.noResume}</strong><br>${new Date().toLocaleDateString('id-ID')}</div></div>
+ <table>
+  <tr><th style="width:18%">No. RM</th><td style="width:32%">${d.rm||'—'}</td><th style="width:18%">Jenis Kelamin</th><td style="width:32%">${jk}</td></tr>
+  <tr><th>Nama Pasien</th><td>${d.nama||'—'}</td><th>Tanggal Lahir</th><td>${d.tglLahir||'—'}</td></tr>
+  <tr><th>Penjamin</th><td>${d.penjamin||'—'}</td><th>Kelas</th><td>${d.kelas||'—'}</td></tr>
+  <tr><th>Tanggal Masuk</th><td>${d.tglMasuk||'—'}</td><th>Tanggal Keluar</th><td>${d.tglKeluar||'—'}</td></tr>
+  <tr><th>Ruang Rawat</th><td>${d.ruang||'—'}</td><th>Lama Dirawat</th><td>${d.lama||0} hari</td></tr>
+  <tr><th>DPJP Utama</th><td>${d.dpjp||'—'}</td><th>Rawat Bersama</th><td>${rawatBersama}</td></tr>
+  <tr><th>Diagnosis Masuk</th><td colspan="3">${d.diagMasuk||'—'}</td></tr>
+ </table>
+ <table>
+  <tr><th colspan="4" class="section">Ringkasan Riwayat Penyakit</th></tr>
+  <tr><td colspan="4" style="height:72px">${d.anamnesis||'—'}</td></tr>
+ </table>
+ <table>
+  <tr><th colspan="5" class="section">Pemeriksaan Fisik</th></tr>
+  <tr><td style="width:18%"><strong>TD</strong><br>${d.td||'—'}</td><td style="width:18%"><strong>N</strong><br>${d.nadi||'—'}</td><td style="width:18%"><strong>S</strong><br>${d.suhu||'—'}</td><td style="width:18%"><strong>RR</strong><br>${d.rr||'—'}</td><td style="width:28%"><strong>Sat O2</strong><br>—</td></tr>
+ </table>
+ <table>
+  <tr><th colspan="4" class="section">Laboratorium</th></tr>
+  <tr><td colspan="4" style="height:40px">${d.lab||'—'}</td></tr>
+ </table>
+ <table>
+  <tr><th colspan="4" class="section">Penunjang Lain</th></tr>
+  <tr><td colspan="4" style="height:40px">${d.penunjang||'—'}</td></tr>
+ </table>
+ <table>
+  <tr><th style="width:16%">Diagnosa Utama</th><td style="width:44%">${d.diagUtama||'—'}</td><th style="width:12%">Kode ICD</th><td style="width:28%">${d.icd10Utama||'—'}</td></tr>
+  ${sekRows}
+ </table>
+ <table style="margin-top:6px">
+  <tr><th style="width:16%">Prosedur / Operasi</th><td style="width:44%">${prc[0]||'—'}</td><th style="width:12%">Kode ICD</th><td style="width:28%">${(prc[0] && (prc[0].match(/\[(.*?)\]$/)||[])[1])||'—'}</td></tr>
+  <tr><td colspan="1"></td><td>${prc[1]||'—'}</td><th>Kode ICD</th><td>${(prc[1] && (prc[1].match(/\[(.*?)\]$/)||[])[1])||'—'}</td></tr>
+ </table>
+ <table style="margin-top:6px">
+  <tr><th colspan="4" class="section">Pengobatan Selama Dirawat</th></tr>
+  <tr><td colspan="4" style="height:44px">${d.terapi||'—'}</td></tr>
+  <tr><th colspan="4" class="section">Kondisi Pulang</th></tr>
+  <tr><td colspan="4">${d.kondisi||'—'}</td></tr>
+  <tr><th colspan="4" class="section">Instruksi Pulang</th></tr>
+  <tr><td colspan="4" style="height:44px">${d.instruksi||'—'}</td></tr>
+ </table>
+ <div style="display:flex;justify-content:flex-end;margin-top:18px">
+  <div style="text-align:center;width:240px">
+   <div class="sig">${sigImg}</div>
+   <div>${d.dpjp||'—'}</div>
+   <div class="small">${ttdStatus}: ${ttdText}</div>
+  </div>
+ </div>
+ <script>window.print();<\/script></body></html>`;
+ const w=window.open('', '_blank');
+ if(!w) return;
+ w.document.write(html);
+ w.document.close();
+}
+</script>
+<script>
+// ===== CODING =====
+function rCIcd10(){
+ const data=load(K.resume);
+ document.getElementById('tbCIcd10').innerHTML=data.map(r=>`<tr>
+  <td><strong>${r.noResume}</strong></td><td>${r.nama}</td><td>${r.diagUtama||'—'}</td>
+  <td>${r.icd10Utama?`<span class="badge bg-success">${r.icd10Utama}</span>`:'<span class="badge bg-warning text-dark">Belum</span>'}</td>
+  <td><span class="badge ${r.status==='Final'?'b-final':r.status==='Sudah Coding'?'b-coding':'bg-secondary'}">${r.status}</span></td>
+  <td><button class="btn btn-sm btn-primary py-0" onclick="openCodingModal(${r.id},'icd10')"><i class="bi bi-tag me-1"></i>Coding</button></td></tr>`).join('')||'<tr><td colspan="6" class="text-center text-muted py-3">Tidak ada data.</td></tr>';
+}
+function rCIcd9(){
+ const data=load(K.resume);
+ document.getElementById('tbCIcd9').innerHTML=data.map(r=>`<tr>
+  <td><strong>${r.noResume}</strong></td><td>${r.nama}</td>
+  <td>${(r.prosedur||[]).map(p=>p.nama).join(', ')||'—'}</td>
+  <td>${(r.prosedur||[]).some(p=>p.icd9)?'<span class="badge bg-success">Ada</span>':'<span class="badge bg-warning text-dark">Belum</span>'}</td>
+  <td><button class="btn btn-sm btn-success py-0" onclick="openCodingModal(${r.id},'icd9')"><i class="bi bi-tag-fill me-1"></i>Coding</button></td></tr>`).join('')||'<tr><td colspan="5" class="text-center text-muted py-3">Tidak ada data.</td></tr>';
+}
+function openCodingModal(rid,type){
+ const r=load(K.resume).find(x=>x.id===rid);if(!r)return;
+ if(type==='icd10'){
+  const icd=CACHE_ICD10,opts=icd.map(x=>`<option value="${x.kode}">${x.kode} — ${x.deskripsi}</option>`).join('');
+  document.getElementById('modalArea').innerHTML=`<div class="modal fade" id="cModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h6 class="modal-title">Coding ICD-10 — ${r.noResume}</h6><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><p class="mb-2 small"><strong>Diagnosis Utama:</strong> ${r.diagUtama||'—'}</p><div class="mb-3"><label class="form-label small fw-semibold">Pilih / Cari Kode ICD-10</label><div class="position-relative"><input class="form-control" id="cIcd10In" placeholder="Ketik kode atau deskripsi…" value="${r.icd10Utama||''}" autocomplete="off" oninput="sIcd(this,'cIcdDrop',CACHE_ICD10)"><div class="icdd" id="cIcdDrop" style="display:none"></div></div><div class="mt-2"><label class="form-label small">Atau pilih dari daftar:</label><select class="form-select form-select-sm" id="cIcd10Sel" onchange="document.getElementById('cIcd10In').value=this.value"><option value="">-- Pilih dari daftar --</option>${opts}</select></div></div></div><div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button class="btn btn-primary btn-sm" onclick="saveCoding(${rid},'icd10')">Simpan Coding</button></div></div></div></div>`;
+ }else{
+  const icd=CACHE_ICD9,opts=icd.map(x=>`<option value="${x.kode}">${x.kode} — ${x.deskripsi}</option>`).join('');
+  const procs=(r.prosedur||[]);
+  document.getElementById('modalArea').innerHTML=`<div class="modal fade" id="cModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h6 class="modal-title">Coding ICD-9-CM — ${r.noResume}</h6><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><p class="small"><strong>Prosedur:</strong> ${procs.map(p=>p.nama).join(', ')||'—'}</p><div class="mb-3"><label class="form-label small fw-semibold">Pilih / Cari Kode ICD-9-CM</label><div class="position-relative"><input class="form-control" id="cIcd9In" placeholder="Ketik kode atau deskripsi…" autocomplete="off" oninput="sIcd(this,'cIcd9Drop',CACHE_ICD9)"><div class="icdd" id="cIcd9Drop" style="display:none"></div></div><div class="mt-2"><select class="form-select form-select-sm" id="cIcd9Sel" onchange="document.getElementById('cIcd9In').value=this.value"><option value="">-- Pilih dari daftar --</option>${opts}</select></div></div></div><div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button class="btn btn-primary btn-sm" onclick="saveCoding(${rid},'icd9')">Simpan Coding</button></div></div></div></div>`;
+ }
+ new bootstrap.Modal(document.getElementById('cModal')).show();
+}
+function saveCoding(rid,type){
+ const res=load(K.resume),i=res.findIndex(r=>r.id===rid);if(i<0)return;
+ if(type==='icd10'){
+  const kode=(document.getElementById('cIcd10In')?.value||'').trim();
+  if(!kode){toast('Masukkan kode ICD-10','warning');return;}
+  const k=parseIcdCode(kode);
+  res[i].icd10Utama=k;res[i].icdVerified=true;res[i].coder=CU?.username||'coder';
+  res[i].status='Sudah Coding';save(K.resume,res);
+  addAudit('Coding','Coding ICD-10',`${k} → ${res[i].noResume}`);toast(`ICD-10 ${k} disimpan`,'success');
+ }else{
+  const kode=(document.getElementById('cIcd9In')?.value||'').trim();
+  if(!kode){toast('Masukkan kode ICD-9-CM','warning');return;}
+  const k=parseIcdCode(kode);
+  if(!res[i].prosedur||!res[i].prosedur.length)res[i].prosedur=[{nama:'Prosedur',icd9:k}];
+  else res[i].prosedur[0].icd9=k;
+  save(K.resume,res);addAudit('Coding','Coding ICD-9-CM',`${k} → ${res[i].noResume}`);toast(`ICD-9-CM ${k} disimpan`,'success');
+ }
+ bootstrap.Modal.getInstance(document.getElementById('cModal'))?.hide();
+ type==='icd10'?rCIcd10():rCIcd9();
+}
+// ===== QC =====
+function rQC(){
+ const data=load(K.resume).filter(r=>r.icdVerified||r.coder);
+ const pass=data.filter(r=>r.qcStatus==='Lulus').length,warn=data.filter(r=>r.qcStatus==='Peringatan').length;
+ const fail=data.filter(r=>r.qcStatus==='Gagal').length,pend=data.filter(r=>!r.qcStatus).length;
+ document.getElementById('qcStat').innerHTML=`
+  <div class="col-md-3"><div class="sc" style="border-left-color:#198754"><div class="sc-n text-success">${pass}</div><div class="sc-l">QC Lulus</div></div></div>
+  <div class="col-md-3"><div class="sc" style="border-left-color:#ffc107"><div class="sc-n text-warning">${warn}</div><div class="sc-l">Peringatan</div></div></div>
+  <div class="col-md-3"><div class="sc" style="border-left-color:#dc3545"><div class="sc-n text-danger">${fail}</div><div class="sc-l">QC Gagal</div></div></div>
+  <div class="col-md-3"><div class="sc" style="border-left-color:#6c757d"><div class="sc-n">${pend}</div><div class="sc-l">Menunggu QC</div></div></div>`;
+ const sb={Lulus:'bg-success',Peringatan:'bg-warning text-dark',Gagal:'bg-danger'};
+ document.getElementById('tbQC').innerHTML=data.map(r=>`<tr>
+  <td><strong>${r.noResume}</strong></td><td>${r.nama}</td>
+  <td>${r.icd10Utama||'—'}</td><td>${(r.prosedur||[]).map(p=>p.icd9).filter(Boolean).join(', ')||'—'}</td>
+  <td><span class="badge ${sb[r.qcStatus]||'bg-secondary'}">${r.qcStatus||'Pending'}</span></td>
+  <td><small>${r.qcCatatan||'—'}</small></td>
+  <td>
+   <button class="btn btn-sm btn-success py-0 me-1" onclick="doQC(${r.id},'Lulus')">✓</button>
+   <button class="btn btn-sm btn-warning py-0 me-1" onclick="doQC(${r.id},'Peringatan')">⚠</button>
+   <button class="btn btn-sm btn-danger py-0" onclick="doQC(${r.id},'Gagal')">✕</button>
+  </td></tr>`).join('')||'<tr><td colspan="7" class="text-center text-muted py-3">Belum ada resume untuk QC.</td></tr>';
+}
+function doQC(id,status){
+ const cat=status!=='Lulus'?prompt('Catatan QC:',''):'QC Lulus — tidak ada temuan';
+ if(cat===null)return;
+ const res=load(K.resume),i=res.findIndex(r=>r.id===id);if(i<0)return;
+ res[i].qcStatus=status;res[i].qcCatatan=cat;if(status==='Lulus')res[i].status='Final';
+ save(K.resume,res);addAudit('Coding','QC '+status,`${res[i].noResume}`);
+ toast(`QC ${status} disimpan`,'success');rQC();
+}
+</script>
+<script>
+// ===== DASHBOARD =====
+function loadDash(){
+ const pas=load(K.pasien),res=load(K.resume);
+ const draft=res.filter(r=>r.status==='Draft').length,final=res.filter(r=>r.status==='Final').length;
+ const noCode=res.filter(r=>r.status==='Menunggu Coding').length,noSign=res.filter(r=>!r.ttd).length;
+ document.getElementById('statRow').innerHTML=`
+  <div class="col-md-2 col-6"><div class="sc" style="border-left-color:#0d6efd"><div class="sc-n text-primary">${pas.length}</div><div class="sc-l">Total Pasien</div></div></div>
+  <div class="col-md-2 col-6"><div class="sc" style="border-left-color:#198754"><div class="sc-n text-success">${res.length}</div><div class="sc-l">Total Resume</div></div></div>
+  <div class="col-md-2 col-6"><div class="sc" style="border-left-color:#6c757d"><div class="sc-n">${draft}</div><div class="sc-l">Resume Draft</div></div></div>
+  <div class="col-md-2 col-6"><div class="sc" style="border-left-color:#198754"><div class="sc-n text-success">${final}</div><div class="sc-l">Resume Final</div></div></div>
+  <div class="col-md-2 col-6"><div class="sc" style="border-left-color:#ffc107"><div class="sc-n text-warning">${noCode}</div><div class="sc-l">Belum Coding</div></div></div>
+  <div class="col-md-2 col-6"><div class="sc" style="border-left-color:#dc3545"><div class="sc-n text-danger">${noSign}</div><div class="sc-l">Belum TTD</div></div></div>`;
+ const audit=load(K.audit).slice(-6).reverse();
+ document.getElementById('recentAct').innerHTML=`<table class="table table-sm"><thead><tr><th>Waktu</th><th>User</th><th>Aksi</th></tr></thead><tbody>${audit.map(a=>`<tr><td><small>${a.waktu}</small></td><td><small class="fw-semibold">${a.user}</small></td><td><small>${a.aksi}</small></td></tr>`).join('')}</tbody></table>`;
+ setTimeout(()=>{
+  mkChart('cVisit','line',['Jan','Feb','Mar','Apr','Mei','Jun','Jul'],[42,55,38,62,58,72,65],{borderColor:'#0d6efd',backgroundColor:'rgba(13,110,253,.1)',fill:true,tension:.4},false);
+  const lk=pas.filter(p=>p.jk==='Laki-laki').length,pr=pas.filter(p=>p.jk==='Perempuan').length;
+  mkChart('cGender','doughnut',['Laki-laki','Perempuan'],[lk,pr],{backgroundColor:['#0d6efd','#e91e8c']},true);
+  const dc={};res.forEach(r=>{if(r.diagUtama)dc[r.diagUtama]=(dc[r.diagUtama]||0)+1;});
+  const top=Object.entries(dc).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  mkChart('cTop10','bar',top.map(x=>x[0].length>22?x[0].substr(0,22)+'…':x[0]),top.map(x=>x[1]),{backgroundColor:'#0d6efd'},false,'y');
+ },80);
+}
+function mkChart(id,type,labels,data,ds,legend=false,indexAxis='x'){
+ if(CH[id])CH[id].destroy();
+ const el=document.getElementById(id);if(!el)return;
+ CH[id]=new Chart(el,{type,data:{labels,datasets:[{label:'',data,...ds}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:legend}},scales:type==='doughnut'?{}:{[indexAxis==='y'?'x':'y']:{beginAtZero:true},indexAxis}}});
+}
+// ===== LAPORAN =====
+function loadLap(){renderRekap();}
+function showLap(t){
+ ['Rekap','Top10','Los','Lengkap'].forEach(x=>{document.getElementById('lap'+x).style.display='none';document.getElementById('lt'+x).classList.remove('active');});
+ document.getElementById('lap'+t.charAt(0).toUpperCase()+t.slice(1)).style.display='';document.getElementById('lt'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('active');
+ if(t==='rekap')renderRekap();else if(t==='top10')renderLapTop10();else if(t==='los')renderLapLos();else if(t==='lengkap')renderLapLengkap();
+}
+function renderRekap(){
+ const res=load(K.resume);
+ const f=res.filter(r=>r.status==='Final').length,d=res.filter(r=>r.status==='Draft').length,nc=res.filter(r=>r.status==='Menunggu Coding').length;
+ document.getElementById('rekapStat').innerHTML=`
+  <div class="col-md-3"><div class="sc" style="border-left-color:#0d6efd"><div class="sc-n text-primary">${res.length}</div><div class="sc-l">Total Resume</div></div></div>
+  <div class="col-md-3"><div class="sc" style="border-left-color:#198754"><div class="sc-n text-success">${f}</div><div class="sc-l">Final</div></div></div>
+  <div class="col-md-3"><div class="sc" style="border-left-color:#6c757d"><div class="sc-n">${d}</div><div class="sc-l">Draft</div></div></div>
+  <div class="col-md-3"><div class="sc" style="border-left-color:#ffc107"><div class="sc-n text-warning">${nc}</div><div class="sc-l">Belum Coding</div></div></div>`;
+ document.getElementById('tbRekap').innerHTML=res.map(r=>`<tr><td>${r.noResume}</td><td>${r.nama}</td><td>${r.tglMasuk||'—'}</td><td>${r.tglKeluar||'—'}</td><td>${r.diagUtama||'—'}</td><td>${r.icd10Utama||'—'}</td><td><span class="badge bg-secondary">${r.status}</span></td></tr>`).join('')||'<tr><td colspan="7" class="text-center text-muted">Belum ada data.</td></tr>';
+}
+function renderLapTop10(){
+ const dc={};load(K.resume).forEach(r=>{if(r.diagUtama)dc[r.diagUtama]=(dc[r.diagUtama]||0)+1;});
+ const top=Object.entries(dc).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ setTimeout(()=>mkChart('cLapTop','bar',top.map(x=>x[0].length>25?x[0].substr(0,25)+'…':x[0]),top.map(x=>x[1]),{backgroundColor:'#0d6efd'},false,'y'),50);
+}
+function renderLapLos(){
+ const ruangData={};
+ load(K.resume).forEach(r=>{if(r.ruang&&r.lama){if(!ruangData[r.ruang])ruangData[r.ruang]={t:0,c:0};ruangData[r.ruang].t+=r.lama;ruangData[r.ruang].c++;}});
+ const labels=Object.keys(ruangData),data=labels.map(k=>+(ruangData[k].t/ruangData[k].c).toFixed(1));
+ setTimeout(()=>mkChart('cLapLos','bar',labels,data,{backgroundColor:'#198754'},false),50);
+}
+function renderLapLengkap(){
+ const res=load(K.resume);
+ const flds=['rm','nama','dpjp','diagUtama','icd10Utama','terapi','instruksi','kondisi','tglMasuk','tglKeluar'];
+ const pct=flds.map(f=>{const n=res.filter(r=>r[f]&&r[f]!=='').length;return Math.round(n/Math.max(res.length,1)*100);});
+ const labels=['No. RM','Nama','DPJP','Diag. Utama','ICD-10','Terapi','Instruksi','Kondisi Pulang','Tgl Masuk','Tgl Keluar'];
+ setTimeout(()=>mkChart('cLapLengkap','bar',labels,pct,{backgroundColor:'#0dcaf0'},false,'y'),50);
+}
+</script>
+<script>
+// ===== PEMETAAN =====
+function renderPeta(){
+ const jkF=(document.getElementById('pmJK')?.value||'').toLowerCase();
+ const diagF=(document.getElementById('pmDiag')?.value||'').toLowerCase();
+ const pas=load(K.pasien),res=load(K.resume);
+ const rows=res.filter(r=>(!jkF||((pas.find(p=>p.id===r.pasienId)||{}).jk||'').toLowerCase().includes(jkF))&&(!diagF||(r.diagUtama||'').toLowerCase().includes(diagF)));
+ const usiaBuckets={'0-17':0,'18-40':0,'41-60':0,'61+':0};
+ const ruangCount={};
+ rows.forEach(r=>{
+  const p=pas.find(px=>px.id===r.pasienId);
+  if(p){const u=p.umur||0;if(u<=17)usiaBuckets['0-17']++;else if(u<=40)usiaBuckets['18-40']++;else if(u<=60)usiaBuckets['41-60']++;else usiaBuckets['61+']++;}
+  if(r.ruang)ruangCount[r.ruang]=(ruangCount[r.ruang]||0)+1;
+ });
+ setTimeout(()=>{
+  mkChart('cUsia','bar',Object.keys(usiaBuckets),Object.values(usiaBuckets),{backgroundColor:'#6f42c1'},false);
+  mkChart('cRuang','bar',Object.keys(ruangCount),Object.values(ruangCount),{backgroundColor:'#0d6efd'},false);
+ },50);
+ const dc={};rows.forEach(r=>{if(r.diagUtama){if(!dc[r.diagUtama])dc[r.diagUtama]={icd:r.icd10Utama||'—',l:0,p:0,ruang:r.ruang||'—'};const px=pas.find(px=>px.id===r.pasienId);if(px?.jk==='Laki-laki')dc[r.diagUtama].l++;else dc[r.diagUtama].p++;}});
+ document.getElementById('tbPeta').innerHTML=Object.entries(dc).map(([k,v])=>`<tr><td>${k}</td><td><span class="badge bg-primary">${v.icd}</span></td><td>${v.l}</td><td>${v.p}</td><td><strong>${v.l+v.p}</strong></td><td>${v.ruang}</td></tr>`).join('')||'<tr><td colspan="6" class="text-center text-muted">Belum ada data.</td></tr>';
+}
+// ===== SWOT =====
+function loadSwot(){
+ const sw=loadObj(K.swot);
+ if(!sw||!sw.S)save(K.swot,SWOT);
+ renderSwot();
+}
+function renderSwot(){
+ const sw=loadObj(K.swot)||SWOT;
+ ['S','W','O','T'].forEach(k=>{
+  const el=document.getElementById('sw'+k);if(!el)return;
+  const items=sw[k]||[];
+  el.innerHTML=items.map((it,i)=>`<div class="si"><span class="me-1">•</span><span class="flex-grow-1">${it}</span><button onclick="delSwot('${k}',${i})" title="Hapus">✕</button></div>`).join('');
+ });
+}
+function addSwot(k){
+ const inp=document.getElementById('in'+k);if(!inp||!inp.value.trim())return;
+ const sw=loadObj(K.swot)||{S:[],W:[],O:[],T:[]};
+ if(!sw[k])sw[k]=[];sw[k].push(inp.value.trim());save(K.swot,sw);inp.value='';renderSwot();
+}
+function delSwot(k,i){
+ const sw=loadObj(K.swot)||{S:[],W:[],O:[],T:[]};
+ sw[k].splice(i,1);save(K.swot,sw);renderSwot();
+}
+function genSwotMatrix(){
+ const sw=loadObj(K.swot)||SWOT;
+ const S=sw.S||[],W=sw.W||[],O=sw.O||[],T=sw.T||[];
+ document.getElementById('swotMatrix').innerHTML=`
+  <div class="row g-0"><div class="col-6"><div class="p-3 border bg-light text-center fw-bold text-success" style="font-size:.9rem">SO Strategy<br><small class="fw-normal text-muted">Kekuatan × Peluang</small></div></div><div class="col-6"><div class="p-3 border bg-light text-center fw-bold text-danger" style="font-size:.9rem">ST Strategy<br><small class="fw-normal text-muted">Kekuatan × Ancaman</small></div></div></div>
+  <div class="row g-0"><div class="col-6"><div class="p-3 border" style="min-height:120px;font-size:.83rem"><ul class="mb-0 ps-3">${S.slice(0,2).map(s=>O.slice(0,2).map(o=>`<li>Manfaatkan "${s.substring(0,30)}…" untuk meraih "${o.substring(0,30)}…"</li>`).join('')).join('')}</ul></div></div><div class="col-6"><div class="p-3 border" style="min-height:120px;font-size:.83rem"><ul class="mb-0 ps-3">${S.slice(0,2).map(s=>T.slice(0,2).map(t=>`<li>Gunakan "${s.substring(0,28)}…" untuk mengatasi "${t.substring(0,28)}…"</li>`).join('')).join('')}</ul></div></div></div>
+  <div class="row g-0"><div class="col-6"><div class="p-3 border bg-light text-center fw-bold text-primary" style="font-size:.9rem">WO Strategy<br><small class="fw-normal text-muted">Kelemahan × Peluang</small></div></div><div class="col-6"><div class="p-3 border bg-light text-center fw-bold" style="color:#856404;font-size:.9rem">WT Strategy<br><small class="fw-normal text-muted">Kelemahan × Ancaman</small></div></div></div>
+  <div class="row g-0"><div class="col-6"><div class="p-3 border" style="min-height:120px;font-size:.83rem"><ul class="mb-0 ps-3">${W.slice(0,2).map(w=>O.slice(0,2).map(o=>`<li>Perbaiki "${w.substring(0,28)}…" dengan memanfaatkan "${o.substring(0,28)}…"</li>`).join('')).join('')}</ul></div></div><div class="col-6"><div class="p-3 border" style="min-height:120px;font-size:.83rem"><ul class="mb-0 ps-3">${W.slice(0,2).map(w=>T.slice(0,2).map(t=>`<li>Minimalisir "${w.substring(0,28)}…" agar tidak terdampak "${t.substring(0,28)}…"</li>`).join('')).join('')}</ul></div></div></div>`;
+}
+// ===== ABK-KES =====
+function hitungABK(){
+ const R=+document.getElementById('abkR').value,P=+document.getElementById('abkP').value,W=+document.getElementById('abkW').value,H=+document.getElementById('abkH').value,J=+document.getElementById('abkJ').value,F=+document.getElementById('abkF').value;
+ if(!R||!P||!W||!H||!J){toast('Lengkapi semua parameter','warning');return;}
+ const bebanTotal=R*W,kapPerPetugas=H*J*60,kapDenganKelonggaran=kapPerPetugas*(1-F/100),kebutuhan=Math.ceil(bebanTotal/kapDenganKelonggaran),produktivitas=Math.round((P/kebutuhan)*100),gap=kebutuhan-P;
+ document.getElementById('abkResult').innerHTML=`
+  <div class="fs"><div class="fs-t">Hasil Perhitungan ABK-Kes</div>
+   <div class="row g-3">
+    <div class="col-6"><div class="sc" style="border-left-color:#0d6efd"><div class="sc-n text-primary">${bebanTotal.toLocaleString()}</div><div class="sc-l">Beban Kerja Total (menit/tahun)</div></div></div>
+    <div class="col-6"><div class="sc" style="border-left-color:#198754"><div class="sc-n text-success">${Math.round(kapDenganKelonggaran).toLocaleString()}</div><div class="sc-l">Kapasitas/Petugas (menit/tahun)</div></div></div>
+    <div class="col-6"><div class="sc" style="border-left-color:#dc3545"><div class="sc-n text-danger">${kebutuhan}</div><div class="sc-l">Kebutuhan Tenaga (orang)</div></div></div>
+    <div class="col-6"><div class="sc" style="border-left-color:${gap>0?'#dc3545':'#198754'}"><div class="sc-n" style="color:${gap>0?'#dc3545':'#198754'}">${gap>0?'+'+gap:gap}</div><div class="sc-l">Gap SDM (${gap>0?'Kekurangan':'Kelebihan'})</div></div></div>
+   </div>
+   <div class="alert ${gap>0?'alert-warning':'alert-success'} mt-3">
+    <strong>Rekomendasi:</strong> ${gap>0?`Perlu penambahan <strong>${gap} orang</strong> petugas coding untuk menangani beban kerja.`:`Jumlah petugas saat ini mencukupi, bahkan kelebihan ${Math.abs(gap)} orang.`}<br>
+    <small>Produktivitas saat ini: <strong>${produktivitas}%</strong> | Kapasitas/tahun/petugas: ${Math.round(kapDenganKelonggaran).toLocaleString()} menit</small>
+   </div>
+   <div class="mt-3 p-3 bg-light rounded" style="font-size:.82rem">
+    <strong>Formula ABK-Kes:</strong><br>
+    Beban Total = ${R} resume × ${W} menit = <strong>${bebanTotal.toLocaleString()} menit/tahun</strong><br>
+    Kapasitas = ${H} hari × ${J} jam × 60 menit = ${H*J*60} menit/orang/tahun<br>
+    Kapasitas efektif (faktor kelonggaran ${F}%) = ${Math.round(kapDenganKelonggaran).toLocaleString()} menit<br>
+    Kebutuhan tenaga = ${bebanTotal.toLocaleString()} ÷ ${Math.round(kapDenganKelonggaran).toLocaleString()} = <strong>${kebutuhan} orang</strong>
+   </div>
+  </div>`;
+}
+</script>
+<script>
+// ===================== SIDEBAR GESTURES =====================
+// Supports: swipe right/left (touch & touchpad), hamburger toggle, overlay click, keyboard Esc
+// Works on all screen sizes — auto-collapses on narrow screens
+
+const SB_BREAKPOINT = 992; // px — collapse sidebar below this width
+let sbOpen = true;
+let swipeStartX = 0, swipeStartY = 0, swipeActive = false;
+const SWIPE_MIN = 40;   // minimum px horizontal movement to trigger
+const SWIPE_MAX_Y = 80; // max vertical drift allowed (prevents scroll conflict)
+
+function isMobile() { return window.innerWidth < SB_BREAKPOINT; }
+
+function openSidebar() {
+  sbOpen = true;
+  document.getElementById('sb').classList.remove('sb-hidden');
+  document.getElementById('ct').classList.remove('sb-collapsed');
+  if (isMobile()) {
+    document.getElementById('sb-overlay').classList.add('show');
+  }
+  document.getElementById('sb-toggle').style.display = 'none';
+  document.getElementById('sbToggleBtn').querySelector('i').className = 'bi bi-list fs-5';
+}
+
+function closeSidebar() {
+  sbOpen = false;
+  document.getElementById('sb').classList.add('sb-hidden');
+  document.getElementById('ct').classList.add('sb-collapsed');
+  document.getElementById('sb-overlay').classList.remove('show');
+  // Show the edge pull-tab so user can swipe back
+  if (isMobile()) {
+    document.getElementById('sb-toggle').style.display = 'block';
+  }
+  document.getElementById('sbToggleBtn').querySelector('i').className = 'bi bi-list fs-5';
+}
+
+function toggleSidebar() {
+  sbOpen ? closeSidebar() : openSidebar();
+}
+
+function checkBreakpoint() {
+  const btn = document.getElementById('sbToggleBtn');
+  if (isMobile()) {
+    btn.classList.remove('d-none');
+    if (sbOpen) {
+      // auto-close on mobile first load
+      closeSidebar();
+    }
+  } else {
+    btn.classList.add('d-none');
+    // always open on desktop
+    openSidebar();
+    document.getElementById('sb-overlay').classList.remove('show');
+    document.getElementById('sb-toggle').style.display = 'none';
+  }
+}
+
+// ---- TOUCH EVENTS (mobile/tablet touchscreen) ----
+document.addEventListener('touchstart', e => {
+  const t = e.touches[0];
+  swipeStartX = t.clientX;
+  swipeStartY = t.clientY;
+  swipeActive = true;
+}, { passive: true });
+
+document.addEventListener('touchmove', e => {
+  if (!swipeActive) return;
+  const t = e.touches[0];
+  const dx = t.clientX - swipeStartX;
+  const dy = Math.abs(t.clientY - swipeStartY);
+  // Only horizontal swipes within vertical tolerance
+  if (Math.abs(dx) > 10 && dy < SWIPE_MAX_Y) {
+    // Prevent page scroll when swiping horizontally
+    if (Math.abs(dx) > 20) e.preventDefault();
+  }
+}, { passive: false });
+
+document.addEventListener('touchend', e => {
+  if (!swipeActive) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - swipeStartX;
+  const dy = Math.abs(t.clientY - swipeStartY);
+  swipeActive = false;
+  if (dy > SWIPE_MAX_Y) return; // too much vertical = scroll, ignore
+  if (dx > SWIPE_MIN && swipeStartX < 40 && !sbOpen) {
+    // Swipe RIGHT from left edge → open
+    openSidebar();
+  } else if (dx < -SWIPE_MIN && sbOpen && isMobile()) {
+    // Swipe LEFT → close
+    closeSidebar();
+  }
+}, { passive: true });
+
+// ---- POINTER EVENTS (touchpad / trackpad on laptop) ----
+// Tracks touchpad swipe via pointerdown + pointermove
+let ptStartX = 0, ptStartY = 0, ptActive = false;
+
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch' || e.pointerType === 'pen') return; // handled above
+  ptStartX = e.clientX;
+  ptStartY = e.clientY;
+  ptActive = true;
+}, { passive: true });
+
+document.addEventListener('pointermove', e => {
+  if (!ptActive || e.buttons === 0) { ptActive = false; return; }
+}, { passive: true });
+
+document.addEventListener('pointerup', e => {
+  if (!ptActive) return;
+  ptActive = false;
+  const dx = e.clientX - ptStartX;
+  const dy = Math.abs(e.clientY - ptStartY);
+  if (dy > SWIPE_MAX_Y) return;
+  if (dx > SWIPE_MIN && ptStartX < 80 && !sbOpen) {
+    openSidebar();
+  } else if (dx < -SWIPE_MIN * 1.5 && sbOpen && isMobile()) {
+    closeSidebar();
+  }
+}, { passive: true });
+
+// ---- WHEEL event — detect two-finger horizontal swipe on touchpad ----
+let wheelDebounce = null;
+document.addEventListener('wheel', e => {
+  // Only care about horizontal scroll (deltaX), not vertical
+  if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
+  if (Math.abs(e.deltaX) < 30) return;
+  clearTimeout(wheelDebounce);
+  wheelDebounce = setTimeout(() => {
+    if (e.deltaX < -60 && !sbOpen) {
+      // two-finger swipe RIGHT (negative deltaX) → open
+      openSidebar();
+    } else if (e.deltaX > 60 && sbOpen && isMobile()) {
+      // two-finger swipe LEFT → close
+      closeSidebar();
+    }
+  }, 20);
+}, { passive: true });
+
+// ---- Keyboard: Escape to close sidebar on mobile ----
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && sbOpen && isMobile()) closeSidebar();
+});
+
+// ---- Responsive resize ----
+window.addEventListener('resize', checkBreakpoint);
+
+// ---- Init on app start ----
+// Called after DOM is ready (hooked into startApp)
+function initSidebarGestures() {
+  checkBreakpoint();
+}
+</script>
+<script>
+// ===== SNARS =====
+function rSnars(){
+ const data=load(K.snars);
+ const t=data.filter(x=>x.status==='Terpenuhi').length,s=data.filter(x=>x.status==='Sebagian').length,bt=data.filter(x=>x.status==='Tidak Terpenuhi').length;
+ const pct=Math.round(((t+s*0.5)/data.length)*100);
+ document.getElementById('snarsStat').innerHTML=`
+  <div class="col-md-3"><div class="sc" style="border-left-color:#198754"><div class="sc-n text-success">${t}</div><div class="sc-l">Terpenuhi</div></div></div>
+  <div class="col-md-3"><div class="sc" style="border-left-color:#ffc107"><div class="sc-n text-warning">${s}</div><div class="sc-l">Sebagian</div></div></div>
+  <div class="col-md-3"><div class="sc" style="border-left-color:#dc3545"><div class="sc-n text-danger">${bt}</div><div class="sc-l">Tidak Terpenuhi</div></div></div>
+  <div class="col-md-3"><div class="sc" style="border-left-color:#0d6efd"><div class="sc-n text-primary">${pct}%</div><div class="sc-l">Tingkat Kepatuhan</div></div></div>`;
+ const sb={Terpenuhi:'bg-success',Sebagian:'bg-warning text-dark','Tidak Terpenuhi':'bg-danger'};
+ document.getElementById('tbSnars').innerHTML=data.map(x=>`<tr>
+  <td><strong>${x.standar}</strong></td><td>${x.ep}</td>
+  <td><span class="badge ${sb[x.status]||'bg-secondary'}">${x.status}</span></td>
+  <td><small>${x.bukti}</small></td><td><small>${x.pic}</small></td>
+  <td><select class="form-select form-select-sm" onchange="updateSnars(${x.id},this.value)"><option ${x.status==='Terpenuhi'?'selected':''}>Terpenuhi</option><option ${x.status==='Sebagian'?'selected':''}>Sebagian</option><option ${x.status==='Tidak Terpenuhi'?'selected':''}>Tidak Terpenuhi</option></select></td></tr>`).join('');
+}
+function updateSnars(id,status){
+ const data=load(K.snars),i=data.findIndex(x=>x.id===id);if(i<0)return;
+ data[i].status=status;save(K.snars,data);rSnars();toast('Status akreditasi diperbarui','success');
+}
+// ===== NOTIFIKASI =====
+function updateNotifBadge(){
+ const n=load(K.notif).filter(x=>!x.read).length;
+ const el=document.getElementById('nbadge');if(!el)return;
+ el.textContent=n;el.style.display=n>0?'':'none';
+}
+function renderNotif(filter){
+ let data=load(K.notif);
+ if(filter==='unread')data=data.filter(x=>!x.read);
+ const icons={success:'check-circle-fill text-success',info:'info-circle-fill text-info',warning:'exclamation-triangle-fill text-warning',danger:'x-circle-fill text-danger'};
+ document.getElementById('notifList').innerHTML=data.length?data.map(n=>`
+  <div class="cc mb-2 ${n.read?'opacity-75':''}">
+   <div class="cc-b py-2">
+    <div class="d-flex align-items-start gap-3">
+     <i class="bi bi-${icons[n.tipe]||'info-circle text-secondary'} fs-5 mt-1 flex-shrink-0"></i>
+     <div class="flex-grow-1">
+      <div class="fw-semibold small">${n.judul}</div>
+      <div class="text-muted" style="font-size:.82rem">${n.isi}</div>
+      <div class="text-muted mt-1" style="font-size:.75rem"><i class="bi bi-clock me-1"></i>${n.waktu}</div>
+     </div>
+     ${!n.read?`<button class="btn btn-sm btn-outline-success py-0 no-print" onclick="readNotif(${n.id})"><i class="bi bi-check2"></i></button>`:'<span class="badge bg-light text-muted">Dibaca</span>'}
+    </div>
+   </div>
+  </div>`).join(''):'<div class="text-center text-muted py-4"><i class="bi bi-bell-slash fs-2"></i><p class="mt-2">Tidak ada notifikasi.</p></div>';
+}
+function readNotif(id){
+ const data=load(K.notif),i=data.findIndex(x=>x.id===id);if(i<0)return;
+ data[i].read=true;save(K.notif,data);updateNotifBadge();renderNotif('all');
+}
+function markAllRead(){
+ const data=load(K.notif).map(x=>({...x,read:true}));save(K.notif,data);updateNotifBadge();renderNotif('all');toast('Semua notifikasi ditandai dibaca','success');
+}
+// ===== AUDIT =====
+function renderAudit(){
+ const q=(document.getElementById('auditQ')?.value||'').toLowerCase();
+ const mod=(document.getElementById('auditMod')?.value||'');
+ let data=load(K.audit).reverse().filter(a=>(!q||a.user.toLowerCase().includes(q)||a.aksi.toLowerCase().includes(q)||a.detail.toLowerCase().includes(q))&&(!mod||a.modul===mod));
+ document.getElementById('tbAudit').innerHTML=data.map(a=>`<tr><td><small>${a.waktu}</small></td><td><strong>${a.user}</strong></td><td><small>${a.peran}</small></td><td><span class="badge bg-secondary">${a.modul}</span></td><td>${a.aksi}</td><td><small>${a.detail}</small></td><td><small class="text-muted">${a.ip}</small></td></tr>`).join('')||'<tr><td colspan="7" class="text-center text-muted py-3">Belum ada data.</td></tr>';
+}
+function exportAudit(){
+ const data=load(K.audit);
+ const csv='Waktu,User,Peran,Modul,Aksi,Detail,IP\n'+data.map(a=>[a.waktu,a.user,a.peran,a.modul,a.aksi,a.detail,a.ip].map(x=>'"'+(x||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);a.download='audit_trail_'+new Date().toISOString().split('T')[0]+'.csv';a.click();
+ toast('Audit Trail berhasil diekspor','success');
+}
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded',()=>{
+ initApp();
+ document.getElementById('btnLogin').addEventListener('click',doLogin);
+ document.getElementById('lUser').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+ document.getElementById('lPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+ document.getElementById('eyeBtn').addEventListener('click',()=>{const p=document.getElementById('lPass'),i=document.getElementById('eyeBtn').querySelector('i');if(p.type==='password'){p.type='text';i.className='bi bi-eye-slash';}else{p.type='password';i.className='bi bi-eye';}});
+ document.getElementById('btnLogout').addEventListener('click',doLogout);
+ document.querySelectorAll('.sl[data-pg]').forEach(l=>l.addEventListener('click',()=>gotoPage(l.dataset.pg)));
+});
+</script>
+</body>
+</html>
+
